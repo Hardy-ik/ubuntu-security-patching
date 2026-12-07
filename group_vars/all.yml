@@ -1,0 +1,24 @@
+---
+# Target host & pre-check settings
+target_hosts: "all"
+expected_codename: "noble"
+min_root_free_mb: 2048
+
+# Rollout & failure thresholds
+rollout_serial: "50%"
+max_fail_pct: 25
+
+# Patching behavior
+full_upgrade: false
+reboot_if_required: false
+reboot_timeout_sec: 600
+
+# Urgent hotfixes: list of dicts with 'name' and optional 'min_version'
+# Example:
+# hotfix_packages:
+#   - name: openssh-server
+#     min_version: "1:9.6p1-3ubuntu13.5"
+hotfix_packages: []
+
+# Reporting
+controller_report_dir: "./reports"

@@ -1,0 +1,34 @@
+# Ubuntu Security Patching Report
+
+- **Timestamp (UTC):** {{ ansible_date_time.iso8601 }}
+- **Inventory Hostname:** {{ inventory_hostname }}
+- **FQDN:** {{ ansible_fqdn }}
+- **OS Release:** {{ os_release_info.PRETTY_NAME | default('Ubuntu 24.04 LTS') }}
+- **Upgrade Mode:** {{ 'Full Upgrade (All Pockets)' if full_upgrade | bool else 'Security-Only (-security pocket)' }}
+- **Check Mode (Dry Run):** {{ ansible_check_mode }}
+- **Reboot Required (`/var/run/reboot-required`):** {{ reboot_required_stat.stat.exists }}
+- **Reboot Executed:** {{ reboot_executed | default(false) }}
+
+## Package Changes
+
+{% if changed_packages | length > 0 %}
+| Package Name | Previous Version | New Version |
+| :--- | :--- | :--- |
+{% for pkg in changed_packages %}
+| `{{ pkg.name }}` | `{{ pkg.old_version }}` | `{{ pkg.new_version }}` |
+{% endfor %}
+{% else %}
+No packages were installed or upgraded during this run.
+{% endif %}
+
+## Hotfix Verification
+
+{% if hotfix_packages | length > 0 %}
+| Package | Requested Min Version | Installed Version |
+| :--- | :--- | :--- |
+{% for hf in hotfix_packages %}
+| `{{ hf.name }}` | `{{ hf.min_version | default('latest') }}` | `{{ post_packages[hf.name].version | default('not installed') }}` |
+{% endfor %}
+{% else %}
+No urgent hotfixes were requested for this run.
+{% endif %}

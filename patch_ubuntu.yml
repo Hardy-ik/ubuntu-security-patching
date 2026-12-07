@@ -1,0 +1,223 @@
+---
+- name: Safely apply Ubuntu 24.04 security patches and urgent hotfixes
+  hosts: "{{ target_hosts | default('all') }}"
+  become: true
+  gather_facts: true
+  serial: "{{ rollout_serial | default('50%') }}"
+  max_fail_percentage: "{{ max_fail_pct | default(25) }}"
+
+  pre_tasks:
+    - name: Parse /etc/os-release to verify distribution codename
+      ansible.builtin.slurp:
+        src: /etc/os-release
+      register: os_release_raw
+      check_mode: false
+
+    - name: Extract OS release key-value pairs
+      ansible.builtin.set_fact:
+        os_release_info: >-
+          {{
+            dict(
+              (os_release_raw.content | b64decode).splitlines()
+              | select('search', '=')
+              | map('split', '=', 1)
+              | map('map', 'trim', '"')
+            )
+          }}
+      check_mode: false
+
+    - name: Fail if host is not Ubuntu 24.04 (noble)
+      ansible.builtin.assert:
+        that:
+          - os_release_info.ID | default('') == 'ubuntu'
+          - os_release_info.VERSION_CODENAME | default('') == expected_codename
+        fail_msg: >-
+          Host {{ inventory_hostname }} is running
+          {{ os_release_info.PRETTY_NAME | default('unknown OS') }}
+          (codename: {{ os_release_info.VERSION_CODENAME | default('none') }}).
+          Expected Ubuntu {{ expected_codename }}. Aborting before making changes.
+        success_msg: "Verified OS codename: {{ os_release_info.VERSION_CODENAME }}."
+
+    - name: Check available free space on root filesystem (/)
+      ansible.builtin.assert:
+        that:
+          - root_mount | length > 0
+          - (root_mount[0].size_available / 1048576) | int >= (min_root_free_mb | int)
+        fail_msg: >-
+          Insufficient disk space on / for {{ inventory_hostname }}.
+          Available: {{ ((root_mount[0].size_available | default(0)) / 1048576) | int }} MB,
+          Required: {{ min_root_free_mb }} MB.
+        success_msg: >-
+          Root filesystem free space check passed
+          ({{ ((root_mount[0].size_available | default(0)) / 1048576) | int }} MB available).
+      vars:
+        root_mount: "{{ ansible_mounts | selectattr('mount', 'equalto', '/') | list }}"
+
+    - name: Check if apt or dpkg locks are held by another process
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          fuser /var/lib/dpkg/lock /var/lib/dpkg/lock-frontend /var/lib/apt/lists/lock /var/cache/apt/archives/lock 2>/dev/null
+      args:
+        executable: /bin/bash
+      register: apt_lock_check
+      changed_when: false
+      failed_when: apt_lock_check.rc == 0
+      check_mode: false
+
+  tasks:
+    - name: Refresh apt package metadata cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 0
+      check_mode: false
+
+    - name: Gather pre-patch package facts
+      ansible.builtin.package_facts:
+        manager: apt
+      check_mode: false
+
+    - name: Save pre-patch package versions
+      ansible.builtin.set_fact:
+        pre_packages: "{{ ansible_facts.packages }}"
+      check_mode: false
+
+    - name: Identify pending updates from the -security pocket
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          apt-get -s -o Dir::Etc::SourceList=/etc/apt/sources.list \
+            -o Dir::Etc::SourceParts=/etc/apt/sources.list.d \
+            dist-upgrade | awk '/^Inst / && /-security/ {print $2}'
+      args:
+        executable: /bin/bash
+      register: pending_security_pkgs
+      changed_when: false
+      check_mode: false
+
+    - name: Apply security-only upgrades (default)
+      ansible.builtin.apt:
+        name: "{{ pending_security_pkgs.stdout_lines }}"
+        state: latest
+        only_upgrade: true
+      when:
+        - not (full_upgrade | bool)
+        - pending_security_pkgs.stdout_lines | length > 0
+
+    - name: Apply full system upgrade across all configured pockets
+      ansible.builtin.apt:
+        upgrade: dist
+      when: full_upgrade | bool
+
+    - name: Apply urgent hotfix packages
+      ansible.builtin.apt:
+        name: "{{ item.name }}"
+        state: latest
+      loop: "{{ hotfix_packages }}"
+      when: hotfix_packages | length > 0
+
+    - name: Gather post-patch package facts
+      ansible.builtin.package_facts:
+        manager: apt
+      check_mode: false
+
+    - name: Save post-patch package versions
+      ansible.builtin.set_fact:
+        post_packages: "{{ ansible_facts.packages }}"
+      check_mode: false
+
+    - name: Verify urgent hotfix minimum versions are satisfied
+      ansible.builtin.assert:
+        that:
+          - item.name in post_packages
+          - >-
+            item.min_version is not defined or
+            (post_packages[item.name][0].version is version(item.min_version, '>='))
+        fail_msg: >-
+          Hotfix verification failed for {{ item.name }}.
+          Installed: {{ post_packages[item.name][0].version | default('missing') }},
+          Expected >= {{ item.min_version | default('any') }}.
+      loop: "{{ hotfix_packages }}"
+      when:
+        - not ansible_check_mode
+        - hotfix_packages | length > 0
+
+    - name: Check if /var/run/reboot-required exists
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: reboot_required_stat
+      check_mode: false
+
+    - name: Report pending reboot when reboot_if_required is false
+      ansible.builtin.debug:
+        msg: >-
+          REBOOT PENDING on {{ inventory_hostname }} (/var/run/reboot-required exists),
+          but reboot_if_required is false. Schedule a maintenance window or re-run with -e reboot_if_required=true.
+      when:
+        - reboot_required_stat.stat.exists
+        - not (reboot_if_required | bool)
+
+    - name: Reboot host if required and explicitly permitted
+      ansible.builtin.reboot:
+        msg: "Rebooting {{ inventory_hostname }} to complete Ubuntu security patching"
+        connect_timeout: 15
+        reboot_timeout: "{{ reboot_timeout_sec }}"
+        pre_reboot_delay: 5
+        post_reboot_delay: 15
+        test_command: uptime
+      register: reboot_result
+      when:
+        - reboot_required_stat.stat.exists
+        - reboot_if_required | bool
+
+    - name: Record reboot execution state
+      ansible.builtin.set_fact:
+        reboot_executed: "{{ reboot_result.rebooted | default(false) }}"
+      check_mode: false
+
+  post_tasks:
+    - name: Verify zero pending security updates remain
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          apt-get -s dist-upgrade | awk '/^Inst / && /-security/ {print $2}'
+      args:
+        executable: /bin/bash
+      register: post_security_check
+      changed_when: false
+      failed_when:
+        - not ansible_check_mode
+        - post_security_check.stdout_lines | length > 0
+
+    - name: Build list of upgraded packages (old version to new version)
+      ansible.builtin.set_fact:
+        changed_packages: >-
+          {{
+            changed_packages | default([]) + [{
+              'name': item,
+              'old_version': pre_packages[item][0].version if item in pre_packages else 'not-installed',
+              'new_version': post_packages[item][0].version
+            }]
+          }}
+      loop: "{{ post_packages.keys() | list }}"
+      when:
+        - (item not in pre_packages) or (pre_packages[item][0].version != post_packages[item][0].version)
+      check_mode: false
+
+    - name: Ensure local controller report directory exists
+      ansible.builtin.file:
+        path: "{{ controller_report_dir }}"
+        state: directory
+        mode: "0755"
+      delegate_to: localhost
+      become: false
+      check_mode: false
+
+    - name: Write patch audit report on controller
+      ansible.builtin.template:
+        src: templates/patch_report.md.j2
+        dest: "{{ controller_report_dir }}/{{ inventory_hostname }}_{{ ansible_date_time.date }}.md"
+        mode: "0644"
+      delegate_to: localhost
+      become: false
+      check_mode: false
