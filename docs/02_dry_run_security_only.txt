@@ -1,0 +1,25 @@
+ansible-playbook [core 2.20.1]
+  config file = /mnt/c/Users/Hardik/Documents/Projects/ubuntu-security-patching/ansible.cfg
+  configured module search path = ['/home/user1/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/user1/.venvs/ansible/lib/python3.14/site-packages/ansible
+  ansible collection location = /home/user1/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/user1/.venvs/ansible/bin/ansible-playbook
+  python version = 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0] (/home/user1/.venvs/ansible/bin/python3)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.4 (with libyaml v0.2.6)
+Using /mnt/c/Users/Hardik/Documents/Projects/ubuntu-security-patching/ansible.cfg as config file
+host_list declined parsing /mnt/c/Users/Hardik/Documents/Projects/ubuntu-security-patching/inventory/hosts.ini as it did not pass its verify_file() method
+auto declined parsing /mnt/c/Users/Hardik/Documents/Projects/ubuntu-security-patching/inventory/hosts.ini as it did not pass its verify_file() method
+yaml declined parsing /mnt/c/Users/Hardik/Documents/Projects/ubuntu-security-patching/inventory/hosts.ini as it did not pass its verify_file() method
+Parsed /mnt/c/Users/Hardik/Documents/Projects/ubuntu-security-patching/inventory/hosts.ini inventory source with ini plugin
+Skipping callback 'minimal', as we already have a stdout callback.
+Skipping callback 'oneline', as we already have a stdout callback.
+
+PLAYBOOK: patch_ubuntu.yml *****************************************************
+1 plays in patch_ubuntu.yml
+
+PLAY [Safely apply Ubuntu 24.04 security patches and urgent hotfixes] **********
+
+TASK [Gathering Facts] *********************************************************
+task path: /mnt/c/Users/Hardik/Documents/Projects/ubuntu-security-patching/patch_ubuntu.yml:2
+Saturday 12 December 2026  14:47:58 +0000 (0:00:00.191)       0:00:00.191 ***** 
