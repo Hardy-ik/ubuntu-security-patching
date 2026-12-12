@@ -109,7 +109,7 @@
         upgrade: dist
       when: full_upgrade | bool
 
-    - name: Apply urgent hotfix packages
+    - name: Apply urgent hotfix packages  # noqa: package-latest
       ansible.builtin.apt:
         name: "{{ item.name }}"
         state: latest

@@ -1,3 +1,4 @@
+---
 extends: default
 rules:
   line-length:
@@ -5,3 +6,9 @@ rules:
     level: warning
   comments:
     min-spaces-from-content: 1
+  comments-indentation: false
+  braces:
+    max-spaces-inside: 1
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: true
