@@ -1,2 +1,0 @@
-
-playbook: patch_ubuntu.yml
