@@ -1,0 +1,29 @@
+---
+- name: Initialise the list of changed packages
+  ansible.builtin.set_fact:
+    changed_packages: []
+
+- name: Compare installed packages with the pre-patch snapshot
+  ansible.builtin.shell:
+    cmd: |
+      set -o pipefail
+      LC_ALL=C join -t '|' -a 1 -a 2 -e 'not-installed' -o '0,1.2,2.2' \
+        /var/tmp/pre_pkg_versions.txt \
+        <(LC_ALL=C dpkg-query -W -f='${Package}|${Version}\n' | LC_ALL=C sort) \
+        | awk -F'|' '$2 != $3 {print $1 "|" $2 "|" $3}'
+    executable: /bin/bash
+  register: changed_pkg_diff
+  changed_when: false
+  check_mode: false
+
+- name: Record packages that changed during this run (old to new version)
+  ansible.builtin.set_fact:
+    changed_packages: >-
+      {{
+        changed_packages | default([]) + [{
+          'name': item.split('|')[0],
+          'old_version': item.split('|')[1],
+          'new_version': item.split('|')[2]
+        }]
+      }}
+  loop: "{{ changed_pkg_diff.stdout_lines }}"

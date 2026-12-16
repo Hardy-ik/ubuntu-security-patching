@@ -1,0 +1,81 @@
+/home/ubuntu/.venvs/patching/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'ansible.posix.profile_tasks' callback plugin implements the following deprecated method(s): playbook_on_stats. This feature will be removed from the callback plugin API in ansible-core version 2.23. Implement the `v2_*` equivalent callback method(s) instead.
+
+PLAY [Safely apply Ubuntu 24.04 security patches and urgent hotfixes] **********
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 16 December 2026  16:46:25 +0530 (0:00:00.030)       0:00:00.030 **** 
+ok: [ubuntu-node-01]
+
+TASK [Read /etc/os-release] ****************************************************
+Wednesday 16 December 2026  16:46:26 +0530 (0:00:00.943)       0:00:00.974 **** 
+ok: [ubuntu-node-01]
+
+TASK [Parse /etc/os-release key-value pairs] ***********************************
+Wednesday 16 December 2026  16:46:26 +0530 (0:00:00.325)       0:00:01.299 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if host is not the expected Ubuntu release (noble)] *****************
+Wednesday 16 December 2026  16:46:26 +0530 (0:00:00.027)       0:00:01.327 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "OS check passed: Ubuntu 24.04.5 LTS (VERSION_CODENAME=noble)."
+}
+
+TASK [Calculate free space on the root filesystem] *****************************
+Wednesday 16 December 2026  16:46:26 +0530 (0:00:00.020)       0:00:01.348 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if root filesystem has less free space than the configured minimum] ***
+Wednesday 16 December 2026  16:46:26 +0530 (0:00:00.023)       0:00:01.371 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "Disk check passed: 6411 MB free on / (minimum 2048 MB)."
+}
+
+TASK [Check for processes holding apt or dpkg locks] ***************************
+Wednesday 16 December 2026  16:46:26 +0530 (0:00:00.020)       0:00:01.392 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if apt or dpkg is locked by another process] ************************
+Wednesday 16 December 2026  16:46:27 +0530 (0:00:00.349)       0:00:01.741 **** 
+[ERROR]: Task failed: Action failed: PRE-CHECK FAILED on ubuntu-node-01: apt or dpkg is locked by another process (fuser exit code 0). Wait for the other package operation to finish and run the playbook again. No changes were made.
+Origin: /home/ubuntu/patching-project/patch_ubuntu.yml:80:7
+
+78       check_mode: false
+79
+80     - name: Stop if apt or dpkg is locked by another process
+         ^ column 7
+
+fatal: [ubuntu-node-01]: FAILED! => {
+    "assertion": "apt_lock_check.rc == 1",
+    "changed": false,
+    "evaluated_to": false,
+    "msg": "PRE-CHECK FAILED on ubuntu-node-01: apt or dpkg is locked by another process (fuser exit code 0). Wait for the other package operation to finish and run the playbook again. No changes were made."
+}
+
+NO MORE HOSTS LEFT *************************************************************
+
+NO MORE HOSTS LEFT *************************************************************
+
+PLAY RECAP *********************************************************************
+ubuntu-node-01             : ok=7    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+
+PLAYBOOK RECAP *****************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 1 seconds
+
+
+TASKS RECAP ********************************************************************
+Wednesday 16 December 2026  16:46:27 +0530 (0:00:00.016)       0:00:01.758 **** 
+=============================================================================== 
+Gathering Facts --------------------------------------------------------- 0.94s
+Check for processes holding apt or dpkg locks --------------------------- 0.35s
+Read /etc/os-release ---------------------------------------------------- 0.33s
+Parse /etc/os-release key-value pairs ----------------------------------- 0.03s
+Calculate free space on the root filesystem ----------------------------- 0.02s
+Stop if host is not the expected Ubuntu release (noble) ----------------- 0.02s
+Stop if root filesystem has less free space than the configured minimum --- 0.02s
+Stop if apt or dpkg is locked by another process ------------------------ 0.02s

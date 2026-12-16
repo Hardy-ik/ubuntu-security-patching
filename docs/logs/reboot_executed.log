@@ -1,0 +1,262 @@
+/home/ubuntu/.venvs/patching/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'ansible.posix.profile_tasks' callback plugin implements the following deprecated method(s): playbook_on_stats. This feature will be removed from the callback plugin API in ansible-core version 2.23. Implement the `v2_*` equivalent callback method(s) instead.
+
+PLAY [Safely apply Ubuntu 24.04 security patches and urgent hotfixes] **********
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 16 December 2026  16:44:22 +0530 (0:00:00.030)       0:00:00.030 **** 
+ok: [ubuntu-node-02]
+
+TASK [Read /etc/os-release] ****************************************************
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:01.026)       0:00:01.057 **** 
+ok: [ubuntu-node-02]
+
+TASK [Parse /etc/os-release key-value pairs] ***********************************
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:00.391)       0:00:01.449 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if host is not the expected Ubuntu release (noble)] *****************
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:00.029)       0:00:01.478 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "OS check passed: Ubuntu 24.04.5 LTS (VERSION_CODENAME=noble)."
+}
+
+TASK [Calculate free space on the root filesystem] *****************************
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:00.022)       0:00:01.500 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if root filesystem has less free space than the configured minimum] ***
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:00.025)       0:00:01.526 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Disk check passed: 6627 MB free on / (minimum 2048 MB)."
+}
+
+TASK [Check for processes holding apt or dpkg locks] ***************************
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:00.021)       0:00:01.548 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if apt or dpkg is locked by another process] ************************
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:00.404)       0:00:01.952 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Apt/dpkg lock check passed: no locks are held."
+}
+
+TASK [Refresh apt cache so package metadata is current] ************************
+Wednesday 16 December 2026  16:44:23 +0530 (0:00:00.019)       0:00:01.972 **** 
+ok: [ubuntu-node-02]
+
+TASK [Gather package facts before patching] ************************************
+Wednesday 16 December 2026  16:44:26 +0530 (0:00:02.072)       0:00:04.044 **** 
+ok: [ubuntu-node-02]
+
+TASK [Save pre-patch package versions] *****************************************
+Wednesday 16 December 2026  16:44:27 +0530 (0:00:01.427)       0:00:05.472 **** 
+ok: [ubuntu-node-02]
+
+TASK [Snapshot pre-patch package versions for change detection] ****************
+Wednesday 16 December 2026  16:44:27 +0530 (0:00:00.075)       0:00:05.547 **** 
+ok: [ubuntu-node-02]
+
+TASK [Simulate available upgrades and classify their pocket] *******************
+Wednesday 16 December 2026  16:44:27 +0530 (0:00:00.312)       0:00:05.860 **** 
+ok: [ubuntu-node-02]
+
+TASK [Build structured list of planned upgrades] *******************************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:01.583)       0:00:07.444 **** 
+ok: [ubuntu-node-02] => (item=libnss-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-dev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-timesyncd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-resolved|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libsystemd-shared|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libsystemd0|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-sysv|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libpam-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=udev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libudev1|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=gpg-wks-client|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=dirmngr|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgsm|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gnupg-utils|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpg-agent|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgconf|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gnupg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=keyboxd|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgv|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-data|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-bin|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=gir1.2-glib-2.0|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-0t64|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=ubuntu-pro-client-l10n|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-02] => (item=ubuntu-pro-client|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-02] => (item=nftables|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-02] => (item=libnftables1|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-02] => (item=python3-distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-02] => (item=gnupg-l10n|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=landscape-common|24.02-0ubuntu5.7|26.02.2-0ubuntu1~24.04.1|updates)
+ok: [ubuntu-node-02] => (item=snapd|2.77.1+ubuntu24.04|2.78+ubuntu24.04|updates)
+
+TASK [Select pending security updates from the -security pocket] ***************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.253)       0:00:07.698 **** 
+ok: [ubuntu-node-02]
+
+TASK [Select packages in scope for this run] ***********************************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.035)       0:00:07.733 **** 
+ok: [ubuntu-node-02]
+
+TASK [Build human-readable plan for packages in scope] *************************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.024)       0:00:07.758 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Show upgrade mode and planned changes for this run] **********************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.017)       0:00:07.776 **** 
+ok: [ubuntu-node-02] => {
+    "msg": [
+        "Run type: REAL RUN",
+        "Upgrade scope: security only (-security pocket)",
+        "Pending security updates: 0",
+        "Pending updates in all pockets: 34",
+        "Packages in scope for this run: []",
+        "Requested hotfixes: []"
+    ]
+}
+
+TASK [Apply security-only upgrades (default)] **********************************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.031)       0:00:07.807 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Apply full system upgrade across all configured pockets] *****************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.021)       0:00:07.828 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Apply urgent hotfix packages] ********************************************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.018)       0:00:07.847 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Gather package facts after patching] *************************************
+Wednesday 16 December 2026  16:44:29 +0530 (0:00:00.021)       0:00:07.868 **** 
+ok: [ubuntu-node-02]
+
+TASK [Save post-patch package versions] ****************************************
+Wednesday 16 December 2026  16:44:31 +0530 (0:00:01.195)       0:00:09.063 **** 
+ok: [ubuntu-node-02]
+
+TASK [Verify urgent hotfix minimum versions are satisfied] *********************
+Wednesday 16 December 2026  16:44:31 +0530 (0:00:00.078)       0:00:09.142 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Check whether /var/run/reboot-required exists] ***************************
+Wednesday 16 December 2026  16:44:31 +0530 (0:00:00.017)       0:00:09.160 **** 
+ok: [ubuntu-node-02]
+
+TASK [Report pending reboot when reboot_if_required is false] ******************
+Wednesday 16 December 2026  16:44:31 +0530 (0:00:00.430)       0:00:09.590 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Reboot host when required and explicitly permitted] **********************
+Wednesday 16 December 2026  16:44:31 +0530 (0:00:00.037)       0:00:09.628 **** 
+changed: [ubuntu-node-02]
+
+TASK [Wait for SSH to return after the reboot] *********************************
+Wednesday 16 December 2026  16:44:48 +0530 (0:00:16.775)       0:00:26.404 **** 
+ok: [ubuntu-node-02]
+
+TASK [Check the host is back and responsive after the reboot] ******************
+Wednesday 16 December 2026  16:44:54 +0530 (0:00:05.650)       0:00:32.054 **** 
+ok: [ubuntu-node-02]
+
+TASK [Show host status after reboot] *******************************************
+Wednesday 16 December 2026  16:44:54 +0530 (0:00:00.307)       0:00:32.361 **** 
+ok: [ubuntu-node-02] => {
+    "msg": "Host ubuntu-node-02 is back after reboot and responds:  16:44:51 up 0 min,  1 user,  load average: 0.00, 0.00, 0.00"
+}
+
+TASK [Check whether a reboot is still pending after this run] ******************
+Wednesday 16 December 2026  16:44:54 +0530 (0:00:00.030)       0:00:32.392 **** 
+ok: [ubuntu-node-02]
+
+TASK [Record patch and reboot status for the report] ***************************
+Wednesday 16 December 2026  16:44:54 +0530 (0:00:00.298)       0:00:32.691 **** 
+ok: [ubuntu-node-02]
+
+TASK [Read remaining pending security updates from the -security pocket] *******
+Wednesday 16 December 2026  16:44:54 +0530 (0:00:00.029)       0:00:32.721 **** 
+ok: [ubuntu-node-02]
+
+TASK [Fail if security updates are still pending (real runs)] ******************
+Wednesday 16 December 2026  16:44:56 +0530 (0:00:01.913)       0:00:34.635 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Verification passed: no security updates remain pending."
+}
+
+TASK [Report pending security updates seen in check mode] **********************
+Wednesday 16 December 2026  16:44:56 +0530 (0:00:00.030)       0:00:34.665 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Collect packages that changed during this run] ***************************
+Wednesday 16 December 2026  16:44:56 +0530 (0:00:00.018)       0:00:34.684 **** 
+included: /home/ubuntu/patching-project/tasks/collect_changes.yml for ubuntu-node-02
+
+TASK [Initialise the list of changed packages] *********************************
+Wednesday 16 December 2026  16:44:56 +0530 (0:00:00.031)       0:00:34.716 **** 
+ok: [ubuntu-node-02]
+
+TASK [Compare installed packages with the pre-patch snapshot] ******************
+Wednesday 16 December 2026  16:44:56 +0530 (0:00:00.022)       0:00:34.738 **** 
+ok: [ubuntu-node-02]
+
+TASK [Record packages that changed during this run (old to new version)] *******
+Wednesday 16 December 2026  16:44:57 +0530 (0:00:00.324)       0:00:35.063 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Ensure report directory exists on the controller] ************************
+Wednesday 16 December 2026  16:44:57 +0530 (0:00:00.018)       0:00:35.081 **** 
+ok: [ubuntu-node-02 -> localhost]
+
+TASK [Write patch report on the controller] ************************************
+Wednesday 16 December 2026  16:44:57 +0530 (0:00:00.346)       0:00:35.428 **** 
+ok: [ubuntu-node-02 -> localhost]
+
+TASK [Remove temporary pre-patch snapshot on target] ***************************
+Wednesday 16 December 2026  16:44:57 +0530 (0:00:00.564)       0:00:35.992 **** 
+ok: [ubuntu-node-02]
+
+PLAY RECAP *********************************************************************
+ubuntu-node-02             : ok=34   changed=1    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+
+
+PLAYBOOK RECAP *****************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 36 seconds
+
+
+TASKS RECAP ********************************************************************
+Wednesday 16 December 2026  16:44:58 +0530 (0:00:00.302)       0:00:36.294 **** 
+=============================================================================== 
+Reboot host when required and explicitly permitted --------------------- 16.78s
+Wait for SSH to return after the reboot --------------------------------- 5.65s
+Refresh apt cache so package metadata is current ------------------------ 2.07s
+Read remaining pending security updates from the -security pocket ------- 1.91s
+Simulate available upgrades and classify their pocket ------------------- 1.58s
+Gather package facts before patching ------------------------------------ 1.43s
+Gather package facts after patching ------------------------------------- 1.20s
+Gathering Facts --------------------------------------------------------- 1.03s
+Write patch report on the controller ------------------------------------ 0.56s
+Check whether /var/run/reboot-required exists --------------------------- 0.43s
+Check for processes holding apt or dpkg locks --------------------------- 0.40s
+Read /etc/os-release ---------------------------------------------------- 0.39s
+Ensure report directory exists on the controller ------------------------ 0.35s
+Compare installed packages with the pre-patch snapshot ------------------ 0.32s
+Snapshot pre-patch package versions for change detection ---------------- 0.31s
+Check the host is back and responsive after the reboot ------------------ 0.31s
+Remove temporary pre-patch snapshot on target --------------------------- 0.30s
+Check whether a reboot is still pending after this run ------------------ 0.30s
+Build structured list of planned upgrades ------------------------------- 0.25s
+Save post-patch package versions ---------------------------------------- 0.08s

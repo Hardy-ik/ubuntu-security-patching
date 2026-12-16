@@ -1,33 +1,58 @@
 # Ubuntu Security Patching Report
 
-- **Timestamp (UTC):** {{ ansible_date_time.iso8601 }}
-- **Inventory Hostname:** {{ inventory_hostname }}
-- **FQDN:** {{ ansible_fqdn }}
-- **OS Release:** {{ os_release_info.PRETTY_NAME | default('Ubuntu 24.04 LTS') }}
-- **Upgrade Mode:** {{ 'Full Upgrade (All Pockets)' if full_upgrade | bool else 'Security-Only (-security pocket)' }}
-- **Check Mode (Dry Run):** {{ ansible_check_mode }}
-- **Reboot Required (`/var/run/reboot-required`):** {{ reboot_required_stat.stat.exists }}
-- **Reboot Executed:** {{ reboot_executed | default(false) }}
+| Field | Value |
+| :--- | :--- |
+| Timestamp (UTC) | {{ ansible_facts.date_time.iso8601 }} |
+| Inventory hostname | `{{ inventory_hostname }}` |
+| FQDN | `{{ ansible_facts.fqdn }}` |
+| OS release | {{ os_release_info.PRETTY_NAME | default('Ubuntu') }} ({{ os_release_info.VERSION_CODENAME | default('unknown') }}) |
+| Run type | {{ 'Dry run (check mode)' if ansible_check_mode else 'Real run' }} |
+| Upgrade mode | {{ 'Full upgrade (all pockets)' if full_upgrade | bool else 'Security only (-security pocket)' }} |
+| Reboot required before decision (`/var/run/reboot-required`) | {{ reboot_required_before | default(reboot_required_stat.stat.exists) }} |
+| Reboot executed | {{ reboot_executed | default(false) }} |
+| Reboot still pending after run | {{ reboot_pending_after | default(reboot_required_stat.stat.exists) }} |
 
-## Package Changes
+{% if ansible_check_mode %}
+{% set pkgs = planned_packages if full_upgrade | bool else pending_security %}
+## Planned package upgrades (dry run - nothing was changed)
 
-{% if changed_packages | length > 0 %}
-| Package Name | Previous Version | New Version |
+{% if pkgs | length > 0 %}
+| Package | Previous version | New version | Pocket |
+| :--- | :--- | :--- | :--- |
+{% for pkg in pkgs %}
+| `{{ pkg.name }}` | `{{ pkg.old_version }}` | `{{ pkg.new_version }}` | {{ pkg.pocket }} |
+{% endfor %}
+{% else %}
+No packages would be changed in this run.
+{% endif %}
+{% else %}
+## Packages upgraded (old version to new version)
+
+{% if changed_packages | default([]) | length > 0 %}
+| Package | Previous version | New version |
 | :--- | :--- | :--- |
 {% for pkg in changed_packages %}
 | `{{ pkg.name }}` | `{{ pkg.old_version }}` | `{{ pkg.new_version }}` |
 {% endfor %}
 {% else %}
-No packages were installed or upgraded during this run.
+No packages were upgraded in this run.
+{% endif %}
 {% endif %}
 
-## Hotfix Verification
+## Security verification
+
+- Pending security updates after run: {{ remaining_security.stdout_lines | length }}
+{% if remaining_security.stdout_lines | length > 0 %}
+- Packages still pending: {{ remaining_security.stdout_lines | join(', ') }}
+{% endif %}
+
+## Hotfix verification
 
 {% if hotfix_packages | length > 0 %}
-| Package | Requested Min Version | Installed Version |
+| Package | Minimum version | Installed version |
 | :--- | :--- | :--- |
 {% for hf in hotfix_packages %}
-| `{{ hf.name }}` | `{{ hf.min_version | default('latest') }}` | `{{ post_packages[hf.name].version | default('not installed') }}` |
+| `{{ hf.name }}` | `{{ hf.min_version | default('latest') }}` | `{{ post_packages[hf.name][0].version if hf.name in post_packages else 'not installed' }}` |
 {% endfor %}
 {% else %}
 No urgent hotfixes were requested for this run.

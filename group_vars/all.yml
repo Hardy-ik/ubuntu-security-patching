@@ -1,24 +1,35 @@
 ---
-# Target host & pre-check settings
+# ---- Target selection ----
+# Default target group. The playbook never hardcodes hostnames.
 target_hosts: "all"
+# Required /etc/os-release VERSION_CODENAME (Ubuntu 24.04 LTS = noble).
 expected_codename: "noble"
+# Pre-check: minimum free space on the root filesystem, in MB.
 min_root_free_mb: 2048
 
-# Rollout & failure thresholds
+# ---- Rolling rollout ----
+# Batch size for serial execution (number or percentage of hosts).
 rollout_serial: "50%"
+# A batch stops the rollout if more than this percentage of its hosts fail.
 max_fail_pct: 25
 
-# Patching behavior
+# ---- Patching behaviour ----
+# false = security updates only (-security pocket). true = full dist-upgrade.
 full_upgrade: false
+# Reboot only when /var/run/reboot-required exists AND this is true.
 reboot_if_required: false
+# Seconds to wait for SSH to return after a reboot.
 reboot_timeout_sec: 600
 
-# Urgent hotfixes: list of dicts with 'name' and optional 'min_version'
+# ---- Urgent hotfixes ----
+# Extra packages to upgrade in addition to security updates.
+# Each entry: name (required), min_version (optional, verified after the run).
 # Example:
 # hotfix_packages:
 #   - name: openssh-server
 #     min_version: "1:9.6p1-3ubuntu13.5"
 hotfix_packages: []
 
-# Reporting
+# ---- Reporting ----
+# Directory on the Ansible controller where per-host reports are written.
 controller_report_dir: "./reports"

@@ -1,0 +1,6 @@
+---
+# Example extra-vars file for an urgent hotfix run.
+# Usage: ansible-playbook patch_ubuntu.yml -e @examples/hotfix_vars.yml
+hotfix_packages:
+  - name: tmux
+    min_version: "3.4-1ubuntu0.3"

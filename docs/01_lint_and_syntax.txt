@@ -1,0 +1,17 @@
+$ yamllint .
+exit code: 0
+
+$ ansible-lint
+/home/user1/.venvs/ansible/lib/python3.14/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+[32mPassed[0m: 0 failure(s), 0 warning(s) in 9 files processed of 13 encountered. Profile 'production' was required, and it passed.
+[33mA new release of ansible-lint is available: [33m26.1.1[0m → [32m[34m]8;;https://github.com/ansible/ansible-lint/releases/tag/v26.11.1\26.11.1]8;;\[0m[/][0m Upgrade by running: [34mpip install --upgrade ansible-lint[0m[0m
+exit code: 0
+
+$ ansible-playbook --syntax-check patch_ubuntu.yml
+/home/user1/.venvs/ansible/lib/python3.14/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+playbook: patch_ubuntu.yml
+exit code: 0

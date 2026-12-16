@@ -1,0 +1,1883 @@
+/home/ubuntu/.venvs/patching/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'ansible.posix.profile_tasks' callback plugin implements the following deprecated method(s): playbook_on_stats. This feature will be removed from the callback plugin API in ansible-core version 2.23. Implement the `v2_*` equivalent callback method(s) instead.
+
+PLAY [Safely apply Ubuntu 24.04 security patches and urgent hotfixes] **********
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 16 December 2026  16:26:12 +0530 (0:00:00.031)       0:00:00.031 **** 
+ok: [ubuntu-node-01]
+
+TASK [Read /etc/os-release] ****************************************************
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.948)       0:00:00.979 **** 
+ok: [ubuntu-node-01]
+
+TASK [Parse /etc/os-release key-value pairs] ***********************************
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.362)       0:00:01.342 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if host is not the expected Ubuntu release (noble)] *****************
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.026)       0:00:01.368 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "OS check passed: Ubuntu 24.04.5 LTS (VERSION_CODENAME=noble)."
+}
+
+TASK [Calculate free space on the root filesystem] *****************************
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.021)       0:00:01.390 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if root filesystem has less free space than the configured minimum] ***
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.026)       0:00:01.417 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "Disk check passed: 6415 MB free on / (minimum 2048 MB)."
+}
+
+TASK [Check for processes holding apt or dpkg locks] ***************************
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.021)       0:00:01.438 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if apt or dpkg is locked by another process] ************************
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.346)       0:00:01.785 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "Apt/dpkg lock check passed: no locks are held."
+}
+
+TASK [Refresh apt cache so package metadata is current] ************************
+Wednesday 16 December 2026  16:26:13 +0530 (0:00:00.019)       0:00:01.804 **** 
+ok: [ubuntu-node-01]
+
+TASK [Gather package facts before patching] ************************************
+Wednesday 16 December 2026  16:26:16 +0530 (0:00:02.383)       0:00:04.187 **** 
+ok: [ubuntu-node-01]
+
+TASK [Save pre-patch package versions] *****************************************
+Wednesday 16 December 2026  16:26:17 +0530 (0:00:01.324)       0:00:05.512 **** 
+ok: [ubuntu-node-01]
+
+TASK [Simulate available upgrades and classify their pocket] *******************
+Wednesday 16 December 2026  16:26:17 +0530 (0:00:00.076)       0:00:05.588 **** 
+ok: [ubuntu-node-01]
+
+TASK [Build structured list of planned upgrades] *******************************
+Wednesday 16 December 2026  16:26:19 +0530 (0:00:01.730)       0:00:07.319 **** 
+ok: [ubuntu-node-01] => (item=dpkg|1.22.6ubuntu6.6|1.22.6ubuntu6.7|security)
+ok: [ubuntu-node-01] => (item=libperl5.38t64|5.38.2-3.2ubuntu0.7|5.38.2-3.2ubuntu0.8|security)
+ok: [ubuntu-node-01] => (item=perl|5.38.2-3.2ubuntu0.7|5.38.2-3.2ubuntu0.8|security)
+ok: [ubuntu-node-01] => (item=perl-base|5.38.2-3.2ubuntu0.7|5.38.2-3.2ubuntu0.8|security)
+ok: [ubuntu-node-01] => (item=perl-modules-5.38|5.38.2-3.2ubuntu0.7|5.38.2-3.2ubuntu0.8|security)
+ok: [ubuntu-node-01] => (item=libnss-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-dev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-timesyncd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-resolved|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libsystemd-shared|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libsystemd0|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-sysv|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libpam-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=udev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libudev1|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=gpg-wks-client|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=dirmngr|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpgsm|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gnupg-utils|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpg-agent|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpgconf|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gnupg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=keyboxd|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpgv|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-01] => (item=libglib2.0-data|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=libglib2.0-bin|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=gir1.2-glib-2.0|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=libglib2.0-0t64|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=libbpf1|1:1.3.0-2build2|1:1.3.0-2ubuntu0.1|security)
+ok: [ubuntu-node-01] => (item=ubuntu-pro-client-l10n|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-01] => (item=ubuntu-pro-client|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-01] => (item=nftables|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-01] => (item=libnftables1|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-01] => (item=python3-distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-01] => (item=wget|1.21.4-1ubuntu4.5|1.21.4-1ubuntu4.6|security)
+ok: [ubuntu-node-01] => (item=gnupg-l10n|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=landscape-common|24.02-0ubuntu5.7|26.02.2-0ubuntu1~24.04.1|updates)
+ok: [ubuntu-node-01] => (item=patch|2.7.6-7ubuntu0.24.04.1|2.7.6-7ubuntu0.24.04.2|security)
+ok: [ubuntu-node-01] => (item=snapd|2.77.1+ubuntu24.04|2.78+ubuntu24.04|updates)
+ok: [ubuntu-node-01] => (item=tmux|3.4-1ubuntu0.1|3.4-1ubuntu0.3|updates)
+
+TASK [Select pending security updates from the -security pocket] ***************
+Wednesday 16 December 2026  16:26:19 +0530 (0:00:00.307)       0:00:07.627 **** 
+ok: [ubuntu-node-01]
+
+TASK [Build human-readable plan for packages in scope] *************************
+Wednesday 16 December 2026  16:26:19 +0530 (0:00:00.037)       0:00:07.664 **** 
+ok: [ubuntu-node-01] => (item={'name': 'dpkg', 'old_version': '1.22.6ubuntu6.6', 'new_version': '1.22.6ubuntu6.7', 'pocket': 'security', 'spec': 'dpkg=1.22.6ubuntu6.7'})
+ok: [ubuntu-node-01] => (item={'name': 'libperl5.38t64', 'old_version': '5.38.2-3.2ubuntu0.7', 'new_version': '5.38.2-3.2ubuntu0.8', 'pocket': 'security', 'spec': 'libperl5.38t64=5.38.2-3.2ubuntu0.8'})
+ok: [ubuntu-node-01] => (item={'name': 'perl', 'old_version': '5.38.2-3.2ubuntu0.7', 'new_version': '5.38.2-3.2ubuntu0.8', 'pocket': 'security', 'spec': 'perl=5.38.2-3.2ubuntu0.8'})
+ok: [ubuntu-node-01] => (item={'name': 'perl-base', 'old_version': '5.38.2-3.2ubuntu0.7', 'new_version': '5.38.2-3.2ubuntu0.8', 'pocket': 'security', 'spec': 'perl-base=5.38.2-3.2ubuntu0.8'})
+ok: [ubuntu-node-01] => (item={'name': 'perl-modules-5.38', 'old_version': '5.38.2-3.2ubuntu0.7', 'new_version': '5.38.2-3.2ubuntu0.8', 'pocket': 'security', 'spec': 'perl-modules-5.38=5.38.2-3.2ubuntu0.8'})
+skipping: [ubuntu-node-01] => (item={'name': 'libnss-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libnss-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-dev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-dev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-timesyncd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-timesyncd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-resolved', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-resolved=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libsystemd-shared', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd-shared=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libsystemd0', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd0=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-sysv', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-sysv=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libpam-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libpam-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'udev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'udev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libudev1', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libudev1=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpg-wks-client', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-wks-client=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'dirmngr', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'dirmngr=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpgsm', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgsm=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gnupg-utils', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-utils=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpg-agent', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-agent=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpgconf', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgconf=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gnupg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'keyboxd', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'keyboxd=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpgv', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgv=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'distro-info=1.7ubuntu0.1'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libglib2.0-data', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-data=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libglib2.0-bin', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-bin=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gir1.2-glib-2.0', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'gir1.2-glib-2.0=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libglib2.0-0t64', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-0t64=2.80.0-6ubuntu3.10'}) 
+ok: [ubuntu-node-01] => (item={'name': 'libbpf1', 'old_version': '1:1.3.0-2build2', 'new_version': '1:1.3.0-2ubuntu0.1', 'pocket': 'security', 'spec': 'libbpf1=1:1.3.0-2ubuntu0.1'})
+skipping: [ubuntu-node-01] => (item={'name': 'ubuntu-pro-client-l10n', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client-l10n=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'ubuntu-pro-client', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'nftables', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'nftables=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libnftables1', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'libnftables1=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'python3-distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'python3-distro-info=1.7ubuntu0.1'}) 
+ok: [ubuntu-node-01] => (item={'name': 'wget', 'old_version': '1.21.4-1ubuntu4.5', 'new_version': '1.21.4-1ubuntu4.6', 'pocket': 'security', 'spec': 'wget=1.21.4-1ubuntu4.6'})
+skipping: [ubuntu-node-01] => (item={'name': 'gnupg-l10n', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-l10n=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'landscape-common', 'old_version': '24.02-0ubuntu5.7', 'new_version': '26.02.2-0ubuntu1~24.04.1', 'pocket': 'updates', 'spec': 'landscape-common=26.02.2-0ubuntu1~24.04.1'}) 
+ok: [ubuntu-node-01] => (item={'name': 'patch', 'old_version': '2.7.6-7ubuntu0.24.04.1', 'new_version': '2.7.6-7ubuntu0.24.04.2', 'pocket': 'security', 'spec': 'patch=2.7.6-7ubuntu0.24.04.2'})
+skipping: [ubuntu-node-01] => (item={'name': 'snapd', 'old_version': '2.77.1+ubuntu24.04', 'new_version': '2.78+ubuntu24.04', 'pocket': 'updates', 'spec': 'snapd=2.78+ubuntu24.04'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'tmux', 'old_version': '3.4-1ubuntu0.1', 'new_version': '3.4-1ubuntu0.3', 'pocket': 'updates', 'spec': 'tmux=3.4-1ubuntu0.3'}) 
+
+TASK [Show upgrade mode and planned changes for this run] **********************
+Wednesday 16 December 2026  16:26:19 +0530 (0:00:00.162)       0:00:07.827 **** 
+ok: [ubuntu-node-01] => {
+    "msg": [
+        "Run type: REAL RUN",
+        "Upgrade scope: security only (-security pocket)",
+        "Pending security updates: 8",
+        "Pending updates in all pockets: 43",
+        "Packages in scope for this run: ['dpkg: 1.22.6ubuntu6.6 -> 1.22.6ubuntu6.7 [security]', 'libperl5.38t64: 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8 [security]', 'perl: 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8 [security]', 'perl-base: 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8 [security]', 'perl-modules-5.38: 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8 [security]', 'libbpf1: 1:1.3.0-2build2 -> 1:1.3.0-2ubuntu0.1 [security]', 'wget: 1.21.4-1ubuntu4.5 -> 1.21.4-1ubuntu4.6 [security]', 'patch: 2.7.6-7ubuntu0.24.04.1 -> 2.7.6-7ubuntu0.24.04.2 [security]']",
+        "Requested hotfixes: []"
+    ]
+}
+
+TASK [Apply security-only upgrades (default)] **********************************
+Wednesday 16 December 2026  16:26:19 +0530 (0:00:00.032)       0:00:07.860 **** 
+changed: [ubuntu-node-01]
+
+TASK [Apply full system upgrade across all configured pockets] *****************
+Wednesday 16 December 2026  16:26:28 +0530 (0:00:08.876)       0:00:16.736 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Apply urgent hotfix packages] ********************************************
+Wednesday 16 December 2026  16:26:28 +0530 (0:00:00.018)       0:00:16.755 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Gather package facts after patching] *************************************
+Wednesday 16 December 2026  16:26:28 +0530 (0:00:00.020)       0:00:16.775 **** 
+ok: [ubuntu-node-01]
+
+TASK [Save post-patch package versions] ****************************************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:01.144)       0:00:17.920 **** 
+ok: [ubuntu-node-01]
+
+TASK [Verify urgent hotfix minimum versions are satisfied] *********************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.078)       0:00:17.998 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Check whether /var/run/reboot-required exists] ***************************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.017)       0:00:18.016 **** 
+ok: [ubuntu-node-01]
+
+TASK [Report pending reboot when reboot_if_required is false] ******************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.364)       0:00:18.381 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Reboot host when required and explicitly permitted] **********************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.019)       0:00:18.401 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Wait for SSH to return after the reboot] *********************************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.036)       0:00:18.437 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Check the host is back and responsive after the reboot] ******************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.025)       0:00:18.462 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Show host status after reboot] *******************************************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.024)       0:00:18.487 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Check whether a reboot is still pending after this run] ******************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.025)       0:00:18.512 **** 
+ok: [ubuntu-node-01]
+
+TASK [Record patch and reboot status for the report] ***************************
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.250)       0:00:18.762 **** 
+ok: [ubuntu-node-01]
+
+TASK [Read remaining pending security updates from the -security pocket] *******
+Wednesday 16 December 2026  16:26:30 +0530 (0:00:00.029)       0:00:18.791 **** 
+ok: [ubuntu-node-01]
+
+TASK [Fail if security updates are still pending (real runs)] ******************
+Wednesday 16 December 2026  16:26:32 +0530 (0:00:01.593)       0:00:20.385 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "Verification passed: no security updates remain pending."
+}
+
+TASK [Report pending security updates seen in check mode] **********************
+Wednesday 16 December 2026  16:26:32 +0530 (0:00:00.028)       0:00:20.414 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Collect packages that changed during this run] ***************************
+Wednesday 16 December 2026  16:26:32 +0530 (0:00:00.018)       0:00:20.433 **** 
+included: /home/ubuntu/patching-project/tasks/collect_changes.yml for ubuntu-node-01
+
+TASK [Initialise the list of changed packages] *********************************
+Wednesday 16 December 2026  16:26:32 +0530 (0:00:00.031)       0:00:20.464 **** 
+ok: [ubuntu-node-01]
+
+TASK [Record packages that changed during this run (old to new version)] *******
+Wednesday 16 December 2026  16:26:32 +0530 (0:00:00.021)       0:00:20.486 **** 
+skipping: [ubuntu-node-01] => (item=adduser) 
+skipping: [ubuntu-node-01] => (item=apparmor) 
+skipping: [ubuntu-node-01] => (item=apport) 
+skipping: [ubuntu-node-01] => (item=apport-core-dump-handler) 
+skipping: [ubuntu-node-01] => (item=apport-symptoms) 
+skipping: [ubuntu-node-01] => (item=appstream) 
+skipping: [ubuntu-node-01] => (item=apt) 
+skipping: [ubuntu-node-01] => (item=apt-utils) 
+skipping: [ubuntu-node-01] => (item=base-files) 
+skipping: [ubuntu-node-01] => (item=base-passwd) 
+skipping: [ubuntu-node-01] => (item=bash) 
+skipping: [ubuntu-node-01] => (item=bash-completion) 
+skipping: [ubuntu-node-01] => (item=bc) 
+skipping: [ubuntu-node-01] => (item=bcache-tools) 
+skipping: [ubuntu-node-01] => (item=bind9-dnsutils) 
+skipping: [ubuntu-node-01] => (item=bind9-host) 
+skipping: [ubuntu-node-01] => (item=bind9-libs) 
+skipping: [ubuntu-node-01] => (item=bolt) 
+skipping: [ubuntu-node-01] => (item=bpfcc-tools) 
+skipping: [ubuntu-node-01] => (item=bpftrace) 
+skipping: [ubuntu-node-01] => (item=bsdextrautils) 
+skipping: [ubuntu-node-01] => (item=bsdutils) 
+skipping: [ubuntu-node-01] => (item=btrfs-progs) 
+skipping: [ubuntu-node-01] => (item=busybox-initramfs) 
+skipping: [ubuntu-node-01] => (item=busybox-static) 
+skipping: [ubuntu-node-01] => (item=byobu) 
+skipping: [ubuntu-node-01] => (item=ca-certificates) 
+skipping: [ubuntu-node-01] => (item=cloud-guest-utils) 
+skipping: [ubuntu-node-01] => (item=cloud-init) 
+skipping: [ubuntu-node-01] => (item=cloud-initramfs-copymods) 
+skipping: [ubuntu-node-01] => (item=cloud-initramfs-dyn-netconf) 
+skipping: [ubuntu-node-01] => (item=command-not-found) 
+skipping: [ubuntu-node-01] => (item=console-setup) 
+skipping: [ubuntu-node-01] => (item=console-setup-linux) 
+skipping: [ubuntu-node-01] => (item=coreutils) 
+skipping: [ubuntu-node-01] => (item=cpio) 
+skipping: [ubuntu-node-01] => (item=cron) 
+skipping: [ubuntu-node-01] => (item=cron-daemon-common) 
+skipping: [ubuntu-node-01] => (item=cryptsetup) 
+skipping: [ubuntu-node-01] => (item=cryptsetup-bin) 
+skipping: [ubuntu-node-01] => (item=cryptsetup-initramfs) 
+skipping: [ubuntu-node-01] => (item=curl) 
+skipping: [ubuntu-node-01] => (item=dash) 
+skipping: [ubuntu-node-01] => (item=dbus) 
+skipping: [ubuntu-node-01] => (item=dbus-bin) 
+skipping: [ubuntu-node-01] => (item=dbus-daemon) 
+skipping: [ubuntu-node-01] => (item=dbus-session-bus-common) 
+skipping: [ubuntu-node-01] => (item=dbus-system-bus-common) 
+skipping: [ubuntu-node-01] => (item=dbus-user-session) 
+skipping: [ubuntu-node-01] => (item=debconf) 
+skipping: [ubuntu-node-01] => (item=debconf-i18n) 
+skipping: [ubuntu-node-01] => (item=debianutils) 
+skipping: [ubuntu-node-01] => (item=dhcpcd-base) 
+skipping: [ubuntu-node-01] => (item=diffutils) 
+skipping: [ubuntu-node-01] => (item=dirmngr) 
+skipping: [ubuntu-node-01] => (item=distro-info) 
+skipping: [ubuntu-node-01] => (item=distro-info-data) 
+skipping: [ubuntu-node-01] => (item=dmeventd) 
+skipping: [ubuntu-node-01] => (item=dmidecode) 
+skipping: [ubuntu-node-01] => (item=dmsetup) 
+skipping: [ubuntu-node-01] => (item=dosfstools) 
+ok: [ubuntu-node-01] => (item=dpkg)
+skipping: [ubuntu-node-01] => (item=dracut-install) 
+skipping: [ubuntu-node-01] => (item=e2fsprogs) 
+skipping: [ubuntu-node-01] => (item=e2fsprogs-l10n) 
+skipping: [ubuntu-node-01] => (item=eatmydata) 
+skipping: [ubuntu-node-01] => (item=ed) 
+skipping: [ubuntu-node-01] => (item=efibootmgr) 
+skipping: [ubuntu-node-01] => (item=eject) 
+skipping: [ubuntu-node-01] => (item=ethtool) 
+skipping: [ubuntu-node-01] => (item=fdisk) 
+skipping: [ubuntu-node-01] => (item=file) 
+skipping: [ubuntu-node-01] => (item=finalrd) 
+skipping: [ubuntu-node-01] => (item=findutils) 
+skipping: [ubuntu-node-01] => (item=fontconfig-config) 
+skipping: [ubuntu-node-01] => (item=fonts-dejavu-core) 
+skipping: [ubuntu-node-01] => (item=fonts-dejavu-mono) 
+skipping: [ubuntu-node-01] => (item=fonts-ubuntu-console) 
+skipping: [ubuntu-node-01] => (item=friendly-recovery) 
+skipping: [ubuntu-node-01] => (item=ftp) 
+skipping: [ubuntu-node-01] => (item=fuse3) 
+skipping: [ubuntu-node-01] => (item=fwupd) 
+skipping: [ubuntu-node-01] => (item=fwupd-signed) 
+skipping: [ubuntu-node-01] => (item=gawk) 
+skipping: [ubuntu-node-01] => (item=gcc-14-base) 
+skipping: [ubuntu-node-01] => (item=gdisk) 
+skipping: [ubuntu-node-01] => (item=gettext-base) 
+skipping: [ubuntu-node-01] => (item=gir1.2-girepository-2.0) 
+skipping: [ubuntu-node-01] => (item=gir1.2-glib-2.0) 
+skipping: [ubuntu-node-01] => (item=gir1.2-packagekitglib-1.0) 
+skipping: [ubuntu-node-01] => (item=git) 
+skipping: [ubuntu-node-01] => (item=git-man) 
+skipping: [ubuntu-node-01] => (item=gnupg) 
+skipping: [ubuntu-node-01] => (item=gnupg-l10n) 
+skipping: [ubuntu-node-01] => (item=gnupg-utils) 
+skipping: [ubuntu-node-01] => (item=gpg) 
+skipping: [ubuntu-node-01] => (item=gpg-agent) 
+skipping: [ubuntu-node-01] => (item=gpg-wks-client) 
+skipping: [ubuntu-node-01] => (item=gpgconf) 
+skipping: [ubuntu-node-01] => (item=gpgsm) 
+skipping: [ubuntu-node-01] => (item=gpgv) 
+skipping: [ubuntu-node-01] => (item=grep) 
+skipping: [ubuntu-node-01] => (item=groff-base) 
+skipping: [ubuntu-node-01] => (item=grub-common) 
+skipping: [ubuntu-node-01] => (item=grub-efi-amd64-bin) 
+skipping: [ubuntu-node-01] => (item=grub-efi-amd64-signed) 
+skipping: [ubuntu-node-01] => (item=grub-gfxpayload-lists) 
+skipping: [ubuntu-node-01] => (item=grub-pc) 
+skipping: [ubuntu-node-01] => (item=grub-pc-bin) 
+skipping: [ubuntu-node-01] => (item=grub2-common) 
+skipping: [ubuntu-node-01] => (item=gzip) 
+skipping: [ubuntu-node-01] => (item=hdparm) 
+skipping: [ubuntu-node-01] => (item=hostname) 
+skipping: [ubuntu-node-01] => (item=htop) 
+skipping: [ubuntu-node-01] => (item=hwdata) 
+skipping: [ubuntu-node-01] => (item=ibverbs-providers) 
+skipping: [ubuntu-node-01] => (item=ieee-data) 
+skipping: [ubuntu-node-01] => (item=inetutils-telnet) 
+skipping: [ubuntu-node-01] => (item=info) 
+skipping: [ubuntu-node-01] => (item=init) 
+skipping: [ubuntu-node-01] => (item=init-system-helpers) 
+skipping: [ubuntu-node-01] => (item=initramfs-tools) 
+skipping: [ubuntu-node-01] => (item=initramfs-tools-bin) 
+skipping: [ubuntu-node-01] => (item=initramfs-tools-core) 
+skipping: [ubuntu-node-01] => (item=install-info) 
+skipping: [ubuntu-node-01] => (item=iproute2) 
+skipping: [ubuntu-node-01] => (item=iptables) 
+skipping: [ubuntu-node-01] => (item=iputils-ping) 
+skipping: [ubuntu-node-01] => (item=iputils-tracepath) 
+skipping: [ubuntu-node-01] => (item=iso-codes) 
+skipping: [ubuntu-node-01] => (item=jq) 
+skipping: [ubuntu-node-01] => (item=kbd) 
+skipping: [ubuntu-node-01] => (item=keyboard-configuration) 
+skipping: [ubuntu-node-01] => (item=keyboxd) 
+skipping: [ubuntu-node-01] => (item=klibc-utils) 
+skipping: [ubuntu-node-01] => (item=kmod) 
+skipping: [ubuntu-node-01] => (item=kpartx) 
+skipping: [ubuntu-node-01] => (item=krb5-locales) 
+skipping: [ubuntu-node-01] => (item=landscape-common) 
+skipping: [ubuntu-node-01] => (item=less) 
+skipping: [ubuntu-node-01] => (item=libacl1) 
+skipping: [ubuntu-node-01] => (item=libaio1t64) 
+skipping: [ubuntu-node-01] => (item=libaom3) 
+skipping: [ubuntu-node-01] => (item=libapparmor1) 
+skipping: [ubuntu-node-01] => (item=libappstream5) 
+skipping: [ubuntu-node-01] => (item=libapt-pkg6.0t64) 
+skipping: [ubuntu-node-01] => (item=libarchive13t64) 
+skipping: [ubuntu-node-01] => (item=libargon2-1) 
+skipping: [ubuntu-node-01] => (item=libassuan0) 
+skipping: [ubuntu-node-01] => (item=libatasmart4) 
+skipping: [ubuntu-node-01] => (item=libatm1t64) 
+skipping: [ubuntu-node-01] => (item=libattr1) 
+skipping: [ubuntu-node-01] => (item=libaudit-common) 
+skipping: [ubuntu-node-01] => (item=libaudit1) 
+skipping: [ubuntu-node-01] => (item=libblkid1) 
+skipping: [ubuntu-node-01] => (item=libblockdev-crypto3) 
+skipping: [ubuntu-node-01] => (item=libblockdev-fs3) 
+skipping: [ubuntu-node-01] => (item=libblockdev-loop3) 
+skipping: [ubuntu-node-01] => (item=libblockdev-mdraid3) 
+skipping: [ubuntu-node-01] => (item=libblockdev-nvme3) 
+skipping: [ubuntu-node-01] => (item=libblockdev-part3) 
+skipping: [ubuntu-node-01] => (item=libblockdev-swap3) 
+skipping: [ubuntu-node-01] => (item=libblockdev-utils3) 
+skipping: [ubuntu-node-01] => (item=libblockdev3) 
+ok: [ubuntu-node-01] => (item=libbpf1)
+skipping: [ubuntu-node-01] => (item=libbpfcc) 
+skipping: [ubuntu-node-01] => (item=libbrotli1) 
+skipping: [ubuntu-node-01] => (item=libbsd0) 
+skipping: [ubuntu-node-01] => (item=libbytesize-common) 
+skipping: [ubuntu-node-01] => (item=libbytesize1) 
+skipping: [ubuntu-node-01] => (item=libbz2-1.0) 
+skipping: [ubuntu-node-01] => (item=libc-bin) 
+skipping: [ubuntu-node-01] => (item=libc-dev-bin) 
+skipping: [ubuntu-node-01] => (item=libc-devtools) 
+skipping: [ubuntu-node-01] => (item=libc6) 
+skipping: [ubuntu-node-01] => (item=libc6-dev) 
+skipping: [ubuntu-node-01] => (item=libcap-ng0) 
+skipping: [ubuntu-node-01] => (item=libcap2) 
+skipping: [ubuntu-node-01] => (item=libcap2-bin) 
+skipping: [ubuntu-node-01] => (item=libcbor0.10) 
+skipping: [ubuntu-node-01] => (item=libclang-cpp18) 
+skipping: [ubuntu-node-01] => (item=libclang1-18) 
+skipping: [ubuntu-node-01] => (item=libcom-err2) 
+skipping: [ubuntu-node-01] => (item=libcrypt-dev) 
+skipping: [ubuntu-node-01] => (item=libcrypt1) 
+skipping: [ubuntu-node-01] => (item=libcryptsetup12) 
+skipping: [ubuntu-node-01] => (item=libcurl3t64-gnutls) 
+skipping: [ubuntu-node-01] => (item=libcurl4t64) 
+skipping: [ubuntu-node-01] => (item=libdb5.3t64) 
+skipping: [ubuntu-node-01] => (item=libdbus-1-3) 
+skipping: [ubuntu-node-01] => (item=libdebconfclient0) 
+skipping: [ubuntu-node-01] => (item=libdeflate0) 
+skipping: [ubuntu-node-01] => (item=libdevmapper-event1.02.1) 
+skipping: [ubuntu-node-01] => (item=libdevmapper1.02.1) 
+skipping: [ubuntu-node-01] => (item=libdrm-amdgpu1) 
+skipping: [ubuntu-node-01] => (item=libdrm-common) 
+skipping: [ubuntu-node-01] => (item=libdrm2) 
+skipping: [ubuntu-node-01] => (item=libduktape207) 
+skipping: [ubuntu-node-01] => (item=libdw1t64) 
+skipping: [ubuntu-node-01] => (item=libeatmydata1) 
+skipping: [ubuntu-node-01] => (item=libedit2) 
+skipping: [ubuntu-node-01] => (item=libefiboot1t64) 
+skipping: [ubuntu-node-01] => (item=libefivar1t64) 
+skipping: [ubuntu-node-01] => (item=libelf1t64) 
+skipping: [ubuntu-node-01] => (item=liberror-perl) 
+skipping: [ubuntu-node-01] => (item=libestr0) 
+skipping: [ubuntu-node-01] => (item=libevdev2) 
+skipping: [ubuntu-node-01] => (item=libevent-core-2.1-7t64) 
+skipping: [ubuntu-node-01] => (item=libexpat1) 
+skipping: [ubuntu-node-01] => (item=libext2fs2t64) 
+skipping: [ubuntu-node-01] => (item=libfastjson4) 
+skipping: [ubuntu-node-01] => (item=libfdisk1) 
+skipping: [ubuntu-node-01] => (item=libffi8) 
+skipping: [ubuntu-node-01] => (item=libfido2-1) 
+skipping: [ubuntu-node-01] => (item=libflashrom1) 
+skipping: [ubuntu-node-01] => (item=libfontconfig1) 
+skipping: [ubuntu-node-01] => (item=libfreetype6) 
+skipping: [ubuntu-node-01] => (item=libfribidi0) 
+skipping: [ubuntu-node-01] => (item=libftdi1-2) 
+skipping: [ubuntu-node-01] => (item=libfuse3-3) 
+skipping: [ubuntu-node-01] => (item=libfwupd3) 
+skipping: [ubuntu-node-01] => (item=libgcc-s1) 
+skipping: [ubuntu-node-01] => (item=libgcrypt20) 
+skipping: [ubuntu-node-01] => (item=libgd3) 
+skipping: [ubuntu-node-01] => (item=libgdbm-compat4t64) 
+skipping: [ubuntu-node-01] => (item=libgdbm6t64) 
+skipping: [ubuntu-node-01] => (item=libgirepository-1.0-1) 
+skipping: [ubuntu-node-01] => (item=libglib2.0-0t64) 
+skipping: [ubuntu-node-01] => (item=libglib2.0-bin) 
+skipping: [ubuntu-node-01] => (item=libglib2.0-data) 
+skipping: [ubuntu-node-01] => (item=libgmp10) 
+skipping: [ubuntu-node-01] => (item=libgnutls30t64) 
+skipping: [ubuntu-node-01] => (item=libgpg-error-l10n) 
+skipping: [ubuntu-node-01] => (item=libgpg-error0) 
+skipping: [ubuntu-node-01] => (item=libgpgme11t64) 
+skipping: [ubuntu-node-01] => (item=libgpm2) 
+skipping: [ubuntu-node-01] => (item=libgssapi-krb5-2) 
+skipping: [ubuntu-node-01] => (item=libgstreamer1.0-0) 
+skipping: [ubuntu-node-01] => (item=libgudev-1.0-0) 
+skipping: [ubuntu-node-01] => (item=libheif-plugin-aomdec) 
+skipping: [ubuntu-node-01] => (item=libheif-plugin-aomenc) 
+skipping: [ubuntu-node-01] => (item=libheif1) 
+skipping: [ubuntu-node-01] => (item=libhogweed6t64) 
+skipping: [ubuntu-node-01] => (item=libibverbs1) 
+skipping: [ubuntu-node-01] => (item=libicu74) 
+skipping: [ubuntu-node-01] => (item=libidn2-0) 
+skipping: [ubuntu-node-01] => (item=libinih1) 
+skipping: [ubuntu-node-01] => (item=libintl-perl) 
+skipping: [ubuntu-node-01] => (item=libintl-xs-perl) 
+skipping: [ubuntu-node-01] => (item=libip4tc2) 
+skipping: [ubuntu-node-01] => (item=libip6tc2) 
+skipping: [ubuntu-node-01] => (item=libisns0t64) 
+skipping: [ubuntu-node-01] => (item=libjansson4) 
+skipping: [ubuntu-node-01] => (item=libjbig0) 
+skipping: [ubuntu-node-01] => (item=libjcat1) 
+skipping: [ubuntu-node-01] => (item=libjpeg-turbo8) 
+skipping: [ubuntu-node-01] => (item=libjpeg8) 
+skipping: [ubuntu-node-01] => (item=libjq1) 
+skipping: [ubuntu-node-01] => (item=libjson-c5) 
+skipping: [ubuntu-node-01] => (item=libjson-glib-1.0-0) 
+skipping: [ubuntu-node-01] => (item=libjson-glib-1.0-common) 
+skipping: [ubuntu-node-01] => (item=libk5crypto3) 
+skipping: [ubuntu-node-01] => (item=libkeyutils1) 
+skipping: [ubuntu-node-01] => (item=libklibc) 
+skipping: [ubuntu-node-01] => (item=libkmod2) 
+skipping: [ubuntu-node-01] => (item=libkrb5-3) 
+skipping: [ubuntu-node-01] => (item=libkrb5support0) 
+skipping: [ubuntu-node-01] => (item=libksba8) 
+skipping: [ubuntu-node-01] => (item=libldap-common) 
+skipping: [ubuntu-node-01] => (item=libldap2) 
+skipping: [ubuntu-node-01] => (item=liblerc4) 
+skipping: [ubuntu-node-01] => (item=libllvm18) 
+skipping: [ubuntu-node-01] => (item=liblmdb0) 
+skipping: [ubuntu-node-01] => (item=liblocale-gettext-perl) 
+skipping: [ubuntu-node-01] => (item=liblvm2cmd2.03) 
+skipping: [ubuntu-node-01] => (item=liblz4-1) 
+skipping: [ubuntu-node-01] => (item=liblzma5) 
+skipping: [ubuntu-node-01] => (item=liblzo2-2) 
+skipping: [ubuntu-node-01] => (item=libmagic-mgc) 
+skipping: [ubuntu-node-01] => (item=libmagic1t64) 
+skipping: [ubuntu-node-01] => (item=libmaxminddb0) 
+skipping: [ubuntu-node-01] => (item=libmbim-glib4) 
+skipping: [ubuntu-node-01] => (item=libmbim-proxy) 
+skipping: [ubuntu-node-01] => (item=libmbim-utils) 
+skipping: [ubuntu-node-01] => (item=libmd0) 
+skipping: [ubuntu-node-01] => (item=libmm-glib0) 
+skipping: [ubuntu-node-01] => (item=libmnl0) 
+skipping: [ubuntu-node-01] => (item=libmodule-find-perl) 
+skipping: [ubuntu-node-01] => (item=libmodule-scandeps-perl) 
+skipping: [ubuntu-node-01] => (item=libmount1) 
+skipping: [ubuntu-node-01] => (item=libmpfr6) 
+skipping: [ubuntu-node-01] => (item=libmspack0t64) 
+skipping: [ubuntu-node-01] => (item=libncurses6) 
+skipping: [ubuntu-node-01] => (item=libncursesw6) 
+skipping: [ubuntu-node-01] => (item=libnetfilter-conntrack3) 
+skipping: [ubuntu-node-01] => (item=libnetplan1) 
+skipping: [ubuntu-node-01] => (item=libnettle8t64) 
+skipping: [ubuntu-node-01] => (item=libnewt0.52) 
+skipping: [ubuntu-node-01] => (item=libnfnetlink0) 
+skipping: [ubuntu-node-01] => (item=libnftables1) 
+skipping: [ubuntu-node-01] => (item=libnftnl11) 
+skipping: [ubuntu-node-01] => (item=libnghttp2-14) 
+skipping: [ubuntu-node-01] => (item=libnl-3-200) 
+skipping: [ubuntu-node-01] => (item=libnl-genl-3-200) 
+skipping: [ubuntu-node-01] => (item=libnl-route-3-200) 
+skipping: [ubuntu-node-01] => (item=libnpth0t64) 
+skipping: [ubuntu-node-01] => (item=libnspr4) 
+skipping: [ubuntu-node-01] => (item=libnss-systemd) 
+skipping: [ubuntu-node-01] => (item=libnss3) 
+skipping: [ubuntu-node-01] => (item=libntfs-3g89t64) 
+skipping: [ubuntu-node-01] => (item=libnuma1) 
+skipping: [ubuntu-node-01] => (item=libnvme1t64) 
+skipping: [ubuntu-node-01] => (item=libonig5) 
+skipping: [ubuntu-node-01] => (item=libopeniscsiusr) 
+skipping: [ubuntu-node-01] => (item=libp11-kit0) 
+skipping: [ubuntu-node-01] => (item=libpackagekit-glib2-18) 
+skipping: [ubuntu-node-01] => (item=libpam-cap) 
+skipping: [ubuntu-node-01] => (item=libpam-modules) 
+skipping: [ubuntu-node-01] => (item=libpam-modules-bin) 
+skipping: [ubuntu-node-01] => (item=libpam-runtime) 
+skipping: [ubuntu-node-01] => (item=libpam-systemd) 
+skipping: [ubuntu-node-01] => (item=libpam0g) 
+skipping: [ubuntu-node-01] => (item=libparted2t64) 
+skipping: [ubuntu-node-01] => (item=libpcap0.8t64) 
+skipping: [ubuntu-node-01] => (item=libpci3) 
+skipping: [ubuntu-node-01] => (item=libpcre2-8-0) 
+ok: [ubuntu-node-01] => (item=libperl5.38t64)
+skipping: [ubuntu-node-01] => (item=libpipeline1) 
+skipping: [ubuntu-node-01] => (item=libplymouth5) 
+skipping: [ubuntu-node-01] => (item=libpng16-16t64) 
+skipping: [ubuntu-node-01] => (item=libpolkit-agent-1-0) 
+skipping: [ubuntu-node-01] => (item=libpolkit-gobject-1-0) 
+skipping: [ubuntu-node-01] => (item=libpopt0) 
+skipping: [ubuntu-node-01] => (item=libproc-processtable-perl) 
+skipping: [ubuntu-node-01] => (item=libproc2-0) 
+skipping: [ubuntu-node-01] => (item=libprotobuf-c1) 
+skipping: [ubuntu-node-01] => (item=libpsl5t64) 
+skipping: [ubuntu-node-01] => (item=libpython3-stdlib) 
+skipping: [ubuntu-node-01] => (item=libpython3.12-minimal) 
+skipping: [ubuntu-node-01] => (item=libpython3.12-stdlib) 
+skipping: [ubuntu-node-01] => (item=libpython3.12t64) 
+skipping: [ubuntu-node-01] => (item=libqmi-glib5) 
+skipping: [ubuntu-node-01] => (item=libqmi-proxy) 
+skipping: [ubuntu-node-01] => (item=libqmi-utils) 
+skipping: [ubuntu-node-01] => (item=libqrtr-glib0) 
+skipping: [ubuntu-node-01] => (item=libreadline8t64) 
+skipping: [ubuntu-node-01] => (item=libreiserfscore0t64) 
+skipping: [ubuntu-node-01] => (item=librtmp1) 
+skipping: [ubuntu-node-01] => (item=libsasl2-2) 
+skipping: [ubuntu-node-01] => (item=libsasl2-modules) 
+skipping: [ubuntu-node-01] => (item=libsasl2-modules-db) 
+skipping: [ubuntu-node-01] => (item=libseccomp2) 
+skipping: [ubuntu-node-01] => (item=libselinux1) 
+skipping: [ubuntu-node-01] => (item=libsemanage-common) 
+skipping: [ubuntu-node-01] => (item=libsemanage2) 
+skipping: [ubuntu-node-01] => (item=libsensors-config) 
+skipping: [ubuntu-node-01] => (item=libsensors5) 
+skipping: [ubuntu-node-01] => (item=libsepol2) 
+skipping: [ubuntu-node-01] => (item=libsgutils2-1.46-2) 
+skipping: [ubuntu-node-01] => (item=libsharpyuv0) 
+skipping: [ubuntu-node-01] => (item=libsigsegv2) 
+skipping: [ubuntu-node-01] => (item=libslang2) 
+skipping: [ubuntu-node-01] => (item=libsmartcols1) 
+skipping: [ubuntu-node-01] => (item=libsodium23) 
+skipping: [ubuntu-node-01] => (item=libsort-naturally-perl) 
+skipping: [ubuntu-node-01] => (item=libsqlite3-0) 
+skipping: [ubuntu-node-01] => (item=libss2) 
+skipping: [ubuntu-node-01] => (item=libssh-4) 
+skipping: [ubuntu-node-01] => (item=libssl3t64) 
+skipping: [ubuntu-node-01] => (item=libstdc++6) 
+skipping: [ubuntu-node-01] => (item=libstemmer0d) 
+skipping: [ubuntu-node-01] => (item=libsystemd-shared) 
+skipping: [ubuntu-node-01] => (item=libsystemd0) 
+skipping: [ubuntu-node-01] => (item=libtasn1-6) 
+skipping: [ubuntu-node-01] => (item=libtcl8.6) 
+skipping: [ubuntu-node-01] => (item=libterm-readkey-perl) 
+skipping: [ubuntu-node-01] => (item=libtext-charwidth-perl) 
+skipping: [ubuntu-node-01] => (item=libtext-iconv-perl) 
+skipping: [ubuntu-node-01] => (item=libtext-wrapi18n-perl) 
+skipping: [ubuntu-node-01] => (item=libtiff6) 
+skipping: [ubuntu-node-01] => (item=libtinfo6) 
+skipping: [ubuntu-node-01] => (item=libtirpc-common) 
+skipping: [ubuntu-node-01] => (item=libtirpc3t64) 
+skipping: [ubuntu-node-01] => (item=libtraceevent1) 
+skipping: [ubuntu-node-01] => (item=libtraceevent1-plugin) 
+skipping: [ubuntu-node-01] => (item=libtracefs1) 
+skipping: [ubuntu-node-01] => (item=libtss2-esys-3.0.2-0t64) 
+skipping: [ubuntu-node-01] => (item=libtss2-mu-4.0.1-0t64) 
+skipping: [ubuntu-node-01] => (item=libtss2-sys1t64) 
+skipping: [ubuntu-node-01] => (item=libtss2-tcti-cmd0t64) 
+skipping: [ubuntu-node-01] => (item=libtss2-tcti-device0t64) 
+skipping: [ubuntu-node-01] => (item=libtss2-tcti-mssim0t64) 
+skipping: [ubuntu-node-01] => (item=libtss2-tcti-swtpm0t64) 
+skipping: [ubuntu-node-01] => (item=libuchardet0) 
+skipping: [ubuntu-node-01] => (item=libudev1) 
+skipping: [ubuntu-node-01] => (item=libudisks2-0) 
+skipping: [ubuntu-node-01] => (item=libunistring5) 
+skipping: [ubuntu-node-01] => (item=libunwind8) 
+skipping: [ubuntu-node-01] => (item=liburcu8t64) 
+skipping: [ubuntu-node-01] => (item=libusb-1.0-0) 
+skipping: [ubuntu-node-01] => (item=libutempter0) 
+skipping: [ubuntu-node-01] => (item=libuuid1) 
+skipping: [ubuntu-node-01] => (item=libuv1t64) 
+skipping: [ubuntu-node-01] => (item=libvolume-key1) 
+skipping: [ubuntu-node-01] => (item=libwebp7) 
+skipping: [ubuntu-node-01] => (item=libwrap0) 
+skipping: [ubuntu-node-01] => (item=libx11-6) 
+skipping: [ubuntu-node-01] => (item=libx11-data) 
+skipping: [ubuntu-node-01] => (item=libxau6) 
+skipping: [ubuntu-node-01] => (item=libxcb1) 
+skipping: [ubuntu-node-01] => (item=libxdmcp6) 
+skipping: [ubuntu-node-01] => (item=libxext6) 
+skipping: [ubuntu-node-01] => (item=libxkbcommon0) 
+skipping: [ubuntu-node-01] => (item=libxml2) 
+skipping: [ubuntu-node-01] => (item=libxmlb2) 
+skipping: [ubuntu-node-01] => (item=libxmlsec1t64) 
+skipping: [ubuntu-node-01] => (item=libxmlsec1t64-openssl) 
+skipping: [ubuntu-node-01] => (item=libxmuu1) 
+skipping: [ubuntu-node-01] => (item=libxpm4) 
+skipping: [ubuntu-node-01] => (item=libxslt1.1) 
+skipping: [ubuntu-node-01] => (item=libxtables12) 
+skipping: [ubuntu-node-01] => (item=libxxhash0) 
+skipping: [ubuntu-node-01] => (item=libyaml-0-2) 
+skipping: [ubuntu-node-01] => (item=libzstd1) 
+skipping: [ubuntu-node-01] => (item=linux-base) 
+skipping: [ubuntu-node-01] => (item=linux-headers-6.8.0-147) 
+skipping: [ubuntu-node-01] => (item=linux-headers-6.8.0-147-generic) 
+skipping: [ubuntu-node-01] => (item=linux-headers-6.8.0-155) 
+skipping: [ubuntu-node-01] => (item=linux-headers-6.8.0-155-generic) 
+skipping: [ubuntu-node-01] => (item=linux-headers-generic) 
+skipping: [ubuntu-node-01] => (item=linux-headers-virtual) 
+skipping: [ubuntu-node-01] => (item=linux-image-6.8.0-147-generic) 
+skipping: [ubuntu-node-01] => (item=linux-image-6.8.0-155-generic) 
+skipping: [ubuntu-node-01] => (item=linux-image-virtual) 
+skipping: [ubuntu-node-01] => (item=linux-libc-dev) 
+skipping: [ubuntu-node-01] => (item=linux-modules-6.8.0-147-generic) 
+skipping: [ubuntu-node-01] => (item=linux-modules-6.8.0-155-generic) 
+skipping: [ubuntu-node-01] => (item=linux-tools-6.8.0-147) 
+skipping: [ubuntu-node-01] => (item=linux-tools-6.8.0-147-generic) 
+skipping: [ubuntu-node-01] => (item=linux-tools-6.8.0-155) 
+skipping: [ubuntu-node-01] => (item=linux-tools-6.8.0-155-generic) 
+skipping: [ubuntu-node-01] => (item=linux-tools-common) 
+skipping: [ubuntu-node-01] => (item=linux-virtual) 
+skipping: [ubuntu-node-01] => (item=locales) 
+skipping: [ubuntu-node-01] => (item=login) 
+skipping: [ubuntu-node-01] => (item=logrotate) 
+skipping: [ubuntu-node-01] => (item=logsave) 
+skipping: [ubuntu-node-01] => (item=lsb-release) 
+skipping: [ubuntu-node-01] => (item=lshw) 
+skipping: [ubuntu-node-01] => (item=lsof) 
+skipping: [ubuntu-node-01] => (item=lvm2) 
+skipping: [ubuntu-node-01] => (item=lxd-agent-loader) 
+skipping: [ubuntu-node-01] => (item=lxd-installer) 
+skipping: [ubuntu-node-01] => (item=man-db) 
+skipping: [ubuntu-node-01] => (item=manpages) 
+skipping: [ubuntu-node-01] => (item=manpages-dev) 
+skipping: [ubuntu-node-01] => (item=mawk) 
+skipping: [ubuntu-node-01] => (item=mdadm) 
+skipping: [ubuntu-node-01] => (item=media-types) 
+skipping: [ubuntu-node-01] => (item=modemmanager) 
+skipping: [ubuntu-node-01] => (item=mokutil) 
+skipping: [ubuntu-node-01] => (item=motd-news-config) 
+skipping: [ubuntu-node-01] => (item=mount) 
+skipping: [ubuntu-node-01] => (item=mtr-tiny) 
+skipping: [ubuntu-node-01] => (item=multipath-tools) 
+skipping: [ubuntu-node-01] => (item=nano) 
+skipping: [ubuntu-node-01] => (item=ncurses-base) 
+skipping: [ubuntu-node-01] => (item=ncurses-bin) 
+skipping: [ubuntu-node-01] => (item=ncurses-term) 
+skipping: [ubuntu-node-01] => (item=needrestart) 
+skipping: [ubuntu-node-01] => (item=netbase) 
+skipping: [ubuntu-node-01] => (item=netcat-openbsd) 
+skipping: [ubuntu-node-01] => (item=netplan-generator) 
+skipping: [ubuntu-node-01] => (item=netplan.io) 
+skipping: [ubuntu-node-01] => (item=networkd-dispatcher) 
+skipping: [ubuntu-node-01] => (item=nftables) 
+skipping: [ubuntu-node-01] => (item=ntfs-3g) 
+skipping: [ubuntu-node-01] => (item=numactl) 
+skipping: [ubuntu-node-01] => (item=open-iscsi) 
+skipping: [ubuntu-node-01] => (item=open-vm-tools) 
+skipping: [ubuntu-node-01] => (item=openssh-client) 
+skipping: [ubuntu-node-01] => (item=openssh-server) 
+skipping: [ubuntu-node-01] => (item=openssh-sftp-server) 
+skipping: [ubuntu-node-01] => (item=openssl) 
+skipping: [ubuntu-node-01] => (item=os-prober) 
+skipping: [ubuntu-node-01] => (item=overlayroot) 
+skipping: [ubuntu-node-01] => (item=packagekit) 
+skipping: [ubuntu-node-01] => (item=packagekit-tools) 
+skipping: [ubuntu-node-01] => (item=parted) 
+skipping: [ubuntu-node-01] => (item=passwd) 
+skipping: [ubuntu-node-01] => (item=pastebinit) 
+ok: [ubuntu-node-01] => (item=patch)
+skipping: [ubuntu-node-01] => (item=pci.ids) 
+skipping: [ubuntu-node-01] => (item=pciutils) 
+ok: [ubuntu-node-01] => (item=perl)
+ok: [ubuntu-node-01] => (item=perl-base)
+ok: [ubuntu-node-01] => (item=perl-modules-5.38)
+skipping: [ubuntu-node-01] => (item=pinentry-curses) 
+skipping: [ubuntu-node-01] => (item=plymouth) 
+skipping: [ubuntu-node-01] => (item=plymouth-theme-ubuntu-text) 
+skipping: [ubuntu-node-01] => (item=polkitd) 
+skipping: [ubuntu-node-01] => (item=pollinate) 
+skipping: [ubuntu-node-01] => (item=powermgmt-base) 
+skipping: [ubuntu-node-01] => (item=procps) 
+skipping: [ubuntu-node-01] => (item=psmisc) 
+skipping: [ubuntu-node-01] => (item=publicsuffix) 
+skipping: [ubuntu-node-01] => (item=python-apt-common) 
+skipping: [ubuntu-node-01] => (item=python-babel-localedata) 
+skipping: [ubuntu-node-01] => (item=python3) 
+skipping: [ubuntu-node-01] => (item=python3-apport) 
+skipping: [ubuntu-node-01] => (item=python3-apt) 
+skipping: [ubuntu-node-01] => (item=python3-attr) 
+skipping: [ubuntu-node-01] => (item=python3-automat) 
+skipping: [ubuntu-node-01] => (item=python3-babel) 
+skipping: [ubuntu-node-01] => (item=python3-bcrypt) 
+skipping: [ubuntu-node-01] => (item=python3-blinker) 
+skipping: [ubuntu-node-01] => (item=python3-boto3) 
+skipping: [ubuntu-node-01] => (item=python3-botocore) 
+skipping: [ubuntu-node-01] => (item=python3-bpfcc) 
+skipping: [ubuntu-node-01] => (item=python3-certifi) 
+skipping: [ubuntu-node-01] => (item=python3-cffi-backend) 
+skipping: [ubuntu-node-01] => (item=python3-chardet) 
+skipping: [ubuntu-node-01] => (item=python3-click) 
+skipping: [ubuntu-node-01] => (item=python3-colorama) 
+skipping: [ubuntu-node-01] => (item=python3-commandnotfound) 
+skipping: [ubuntu-node-01] => (item=python3-configobj) 
+skipping: [ubuntu-node-01] => (item=python3-constantly) 
+skipping: [ubuntu-node-01] => (item=python3-cryptography) 
+skipping: [ubuntu-node-01] => (item=python3-dateutil) 
+skipping: [ubuntu-node-01] => (item=python3-dbus) 
+skipping: [ubuntu-node-01] => (item=python3-debconf) 
+skipping: [ubuntu-node-01] => (item=python3-debian) 
+skipping: [ubuntu-node-01] => (item=python3-distro) 
+skipping: [ubuntu-node-01] => (item=python3-distro-info) 
+skipping: [ubuntu-node-01] => (item=python3-distupgrade) 
+skipping: [ubuntu-node-01] => (item=python3-gdbm) 
+skipping: [ubuntu-node-01] => (item=python3-gi) 
+skipping: [ubuntu-node-01] => (item=python3-hamcrest) 
+skipping: [ubuntu-node-01] => (item=python3-httplib2) 
+skipping: [ubuntu-node-01] => (item=python3-hyperlink) 
+skipping: [ubuntu-node-01] => (item=python3-idna) 
+skipping: [ubuntu-node-01] => (item=python3-incremental) 
+skipping: [ubuntu-node-01] => (item=python3-jinja2) 
+skipping: [ubuntu-node-01] => (item=python3-jmespath) 
+skipping: [ubuntu-node-01] => (item=python3-json-pointer) 
+skipping: [ubuntu-node-01] => (item=python3-jsonpatch) 
+skipping: [ubuntu-node-01] => (item=python3-jsonschema) 
+skipping: [ubuntu-node-01] => (item=python3-jwt) 
+skipping: [ubuntu-node-01] => (item=python3-launchpadlib) 
+skipping: [ubuntu-node-01] => (item=python3-lazr.restfulclient) 
+skipping: [ubuntu-node-01] => (item=python3-lazr.uri) 
+skipping: [ubuntu-node-01] => (item=python3-magic) 
+skipping: [ubuntu-node-01] => (item=python3-markdown-it) 
+skipping: [ubuntu-node-01] => (item=python3-markupsafe) 
+skipping: [ubuntu-node-01] => (item=python3-mdurl) 
+skipping: [ubuntu-node-01] => (item=python3-minimal) 
+skipping: [ubuntu-node-01] => (item=python3-netaddr) 
+skipping: [ubuntu-node-01] => (item=python3-netifaces) 
+skipping: [ubuntu-node-01] => (item=python3-netplan) 
+skipping: [ubuntu-node-01] => (item=python3-newt) 
+skipping: [ubuntu-node-01] => (item=python3-oauthlib) 
+skipping: [ubuntu-node-01] => (item=python3-openssl) 
+skipping: [ubuntu-node-01] => (item=python3-packaging) 
+skipping: [ubuntu-node-01] => (item=python3-pexpect) 
+skipping: [ubuntu-node-01] => (item=python3-pip-whl) 
+skipping: [ubuntu-node-01] => (item=python3-pkg-resources) 
+skipping: [ubuntu-node-01] => (item=python3-problem-report) 
+skipping: [ubuntu-node-01] => (item=python3-ptyprocess) 
+skipping: [ubuntu-node-01] => (item=python3-pyasn1) 
+skipping: [ubuntu-node-01] => (item=python3-pyasn1-modules) 
+skipping: [ubuntu-node-01] => (item=python3-pygments) 
+skipping: [ubuntu-node-01] => (item=python3-pyparsing) 
+skipping: [ubuntu-node-01] => (item=python3-pyrsistent) 
+skipping: [ubuntu-node-01] => (item=python3-requests) 
+skipping: [ubuntu-node-01] => (item=python3-rich) 
+skipping: [ubuntu-node-01] => (item=python3-s3transfer) 
+skipping: [ubuntu-node-01] => (item=python3-serial) 
+skipping: [ubuntu-node-01] => (item=python3-service-identity) 
+skipping: [ubuntu-node-01] => (item=python3-setuptools) 
+skipping: [ubuntu-node-01] => (item=python3-setuptools-whl) 
+skipping: [ubuntu-node-01] => (item=python3-six) 
+skipping: [ubuntu-node-01] => (item=python3-software-properties) 
+skipping: [ubuntu-node-01] => (item=python3-systemd) 
+skipping: [ubuntu-node-01] => (item=python3-twisted) 
+skipping: [ubuntu-node-01] => (item=python3-typing-extensions) 
+skipping: [ubuntu-node-01] => (item=python3-tz) 
+skipping: [ubuntu-node-01] => (item=python3-update-manager) 
+skipping: [ubuntu-node-01] => (item=python3-urllib3) 
+skipping: [ubuntu-node-01] => (item=python3-venv) 
+skipping: [ubuntu-node-01] => (item=python3-wadllib) 
+skipping: [ubuntu-node-01] => (item=python3-yaml) 
+skipping: [ubuntu-node-01] => (item=python3-zope.interface) 
+skipping: [ubuntu-node-01] => (item=python3.12) 
+skipping: [ubuntu-node-01] => (item=python3.12-minimal) 
+skipping: [ubuntu-node-01] => (item=python3.12-venv) 
+skipping: [ubuntu-node-01] => (item=readline-common) 
+skipping: [ubuntu-node-01] => (item=rpcsvc-proto) 
+skipping: [ubuntu-node-01] => (item=rsync) 
+skipping: [ubuntu-node-01] => (item=rsyslog) 
+skipping: [ubuntu-node-01] => (item=run-one) 
+skipping: [ubuntu-node-01] => (item=sbsigntool) 
+skipping: [ubuntu-node-01] => (item=screen) 
+skipping: [ubuntu-node-01] => (item=secureboot-db) 
+skipping: [ubuntu-node-01] => (item=sed) 
+skipping: [ubuntu-node-01] => (item=sensible-utils) 
+skipping: [ubuntu-node-01] => (item=sg3-utils) 
+skipping: [ubuntu-node-01] => (item=sg3-utils-udev) 
+skipping: [ubuntu-node-01] => (item=sgml-base) 
+skipping: [ubuntu-node-01] => (item=shared-mime-info) 
+skipping: [ubuntu-node-01] => (item=shim-signed) 
+skipping: [ubuntu-node-01] => (item=snapd) 
+skipping: [ubuntu-node-01] => (item=software-properties-common) 
+skipping: [ubuntu-node-01] => (item=sosreport) 
+skipping: [ubuntu-node-01] => (item=squashfs-tools) 
+skipping: [ubuntu-node-01] => (item=ssh-import-id) 
+skipping: [ubuntu-node-01] => (item=strace) 
+skipping: [ubuntu-node-01] => (item=sudo) 
+skipping: [ubuntu-node-01] => (item=sysstat) 
+skipping: [ubuntu-node-01] => (item=systemd) 
+skipping: [ubuntu-node-01] => (item=systemd-dev) 
+skipping: [ubuntu-node-01] => (item=systemd-hwe-hwdb) 
+skipping: [ubuntu-node-01] => (item=systemd-resolved) 
+skipping: [ubuntu-node-01] => (item=systemd-sysv) 
+skipping: [ubuntu-node-01] => (item=systemd-timesyncd) 
+skipping: [ubuntu-node-01] => (item=sysvinit-utils) 
+skipping: [ubuntu-node-01] => (item=tar) 
+skipping: [ubuntu-node-01] => (item=tcl) 
+skipping: [ubuntu-node-01] => (item=tcl8.6) 
+skipping: [ubuntu-node-01] => (item=tcpdump) 
+skipping: [ubuntu-node-01] => (item=telnet) 
+skipping: [ubuntu-node-01] => (item=thin-provisioning-tools) 
+skipping: [ubuntu-node-01] => (item=time) 
+skipping: [ubuntu-node-01] => (item=tmux) 
+skipping: [ubuntu-node-01] => (item=tnftp) 
+skipping: [ubuntu-node-01] => (item=tpm-udev) 
+skipping: [ubuntu-node-01] => (item=trace-cmd) 
+skipping: [ubuntu-node-01] => (item=tzdata) 
+skipping: [ubuntu-node-01] => (item=ubuntu-kernel-accessories) 
+skipping: [ubuntu-node-01] => (item=ubuntu-keyring) 
+skipping: [ubuntu-node-01] => (item=ubuntu-minimal) 
+skipping: [ubuntu-node-01] => (item=ubuntu-pro-client) 
+skipping: [ubuntu-node-01] => (item=ubuntu-pro-client-l10n) 
+skipping: [ubuntu-node-01] => (item=ubuntu-release-upgrader-core) 
+skipping: [ubuntu-node-01] => (item=ubuntu-server) 
+skipping: [ubuntu-node-01] => (item=ubuntu-standard) 
+skipping: [ubuntu-node-01] => (item=ucf) 
+skipping: [ubuntu-node-01] => (item=udev) 
+skipping: [ubuntu-node-01] => (item=udisks2) 
+skipping: [ubuntu-node-01] => (item=ufw) 
+skipping: [ubuntu-node-01] => (item=unattended-upgrades) 
+skipping: [ubuntu-node-01] => (item=update-manager-core) 
+skipping: [ubuntu-node-01] => (item=update-notifier-common) 
+skipping: [ubuntu-node-01] => (item=usb-modeswitch) 
+skipping: [ubuntu-node-01] => (item=usb-modeswitch-data) 
+skipping: [ubuntu-node-01] => (item=usb.ids) 
+skipping: [ubuntu-node-01] => (item=usbutils) 
+skipping: [ubuntu-node-01] => (item=util-linux) 
+skipping: [ubuntu-node-01] => (item=uuid-runtime) 
+skipping: [ubuntu-node-01] => (item=vim) 
+skipping: [ubuntu-node-01] => (item=vim-common) 
+skipping: [ubuntu-node-01] => (item=vim-runtime) 
+skipping: [ubuntu-node-01] => (item=vim-tiny) 
+ok: [ubuntu-node-01] => (item=wget)
+skipping: [ubuntu-node-01] => (item=whiptail) 
+skipping: [ubuntu-node-01] => (item=xauth) 
+skipping: [ubuntu-node-01] => (item=xdg-user-dirs) 
+skipping: [ubuntu-node-01] => (item=xfsprogs) 
+skipping: [ubuntu-node-01] => (item=xkb-data) 
+skipping: [ubuntu-node-01] => (item=xml-core) 
+skipping: [ubuntu-node-01] => (item=xxd) 
+skipping: [ubuntu-node-01] => (item=xz-utils) 
+skipping: [ubuntu-node-01] => (item=zerofree) 
+skipping: [ubuntu-node-01] => (item=zlib1g) 
+skipping: [ubuntu-node-01] => (item=zstd) 
+
+TASK [Ensure report directory exists on the controller] ************************
+Wednesday 16 December 2026  16:26:35 +0530 (0:00:02.512)       0:00:22.998 **** 
+ok: [ubuntu-node-01 -> localhost]
+
+TASK [Write patch report on the controller] ************************************
+Wednesday 16 December 2026  16:26:35 +0530 (0:00:00.349)       0:00:23.348 **** 
+ok: [ubuntu-node-01 -> localhost]
+
+PLAY [Safely apply Ubuntu 24.04 security patches and urgent hotfixes] **********
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 16 December 2026  16:26:35 +0530 (0:00:00.562)       0:00:23.910 **** 
+ok: [ubuntu-node-02]
+
+TASK [Read /etc/os-release] ****************************************************
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:01.094)       0:00:25.004 **** 
+ok: [ubuntu-node-02]
+
+TASK [Parse /etc/os-release key-value pairs] ***********************************
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:00.337)       0:00:25.342 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if host is not the expected Ubuntu release (noble)] *****************
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:00.035)       0:00:25.378 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "OS check passed: Ubuntu 24.04.5 LTS (VERSION_CODENAME=noble)."
+}
+
+TASK [Calculate free space on the root filesystem] *****************************
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:00.025)       0:00:25.403 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if root filesystem has less free space than the configured minimum] ***
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:00.025)       0:00:25.429 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Disk check passed: 6652 MB free on / (minimum 2048 MB)."
+}
+
+TASK [Check for processes holding apt or dpkg locks] ***************************
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:00.023)       0:00:25.452 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if apt or dpkg is locked by another process] ************************
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:00.313)       0:00:25.766 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Apt/dpkg lock check passed: no locks are held."
+}
+
+TASK [Refresh apt cache so package metadata is current] ************************
+Wednesday 16 December 2026  16:26:37 +0530 (0:00:00.021)       0:00:25.787 **** 
+ok: [ubuntu-node-02]
+
+TASK [Gather package facts before patching] ************************************
+Wednesday 16 December 2026  16:26:40 +0530 (0:00:02.199)       0:00:27.987 **** 
+ok: [ubuntu-node-02]
+
+TASK [Save pre-patch package versions] *****************************************
+Wednesday 16 December 2026  16:26:41 +0530 (0:00:01.403)       0:00:29.390 **** 
+ok: [ubuntu-node-02]
+
+TASK [Simulate available upgrades and classify their pocket] *******************
+Wednesday 16 December 2026  16:26:41 +0530 (0:00:00.081)       0:00:29.471 **** 
+ok: [ubuntu-node-02]
+
+TASK [Build structured list of planned upgrades] *******************************
+Wednesday 16 December 2026  16:26:43 +0530 (0:00:01.886)       0:00:31.357 **** 
+ok: [ubuntu-node-02] => (item=libnss-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-dev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-timesyncd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-resolved|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libsystemd-shared|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libsystemd0|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-sysv|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libpam-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=udev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libudev1|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=gpg-wks-client|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=dirmngr|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgsm|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gnupg-utils|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpg-agent|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgconf|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gnupg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=keyboxd|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgv|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-data|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-bin|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=gir1.2-glib-2.0|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-0t64|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=ubuntu-pro-client-l10n|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-02] => (item=ubuntu-pro-client|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-02] => (item=nftables|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-02] => (item=libnftables1|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-02] => (item=python3-distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-02] => (item=gnupg-l10n|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=landscape-common|24.02-0ubuntu5.7|26.02.2-0ubuntu1~24.04.1|updates)
+ok: [ubuntu-node-02] => (item=snapd|2.77.1+ubuntu24.04|2.78+ubuntu24.04|updates)
+ok: [ubuntu-node-02] => (item=tmux|3.4-1ubuntu0.1|3.4-1ubuntu0.3|updates)
+
+TASK [Select pending security updates from the -security pocket] ***************
+Wednesday 16 December 2026  16:26:43 +0530 (0:00:00.315)       0:00:31.673 **** 
+ok: [ubuntu-node-02]
+
+TASK [Build human-readable plan for packages in scope] *************************
+Wednesday 16 December 2026  16:26:43 +0530 (0:00:00.037)       0:00:31.711 **** 
+skipping: [ubuntu-node-02] => (item={'name': 'libnss-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libnss-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-dev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-dev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-timesyncd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-timesyncd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-resolved', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-resolved=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libsystemd-shared', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd-shared=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libsystemd0', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd0=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-sysv', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-sysv=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libpam-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libpam-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'udev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'udev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libudev1', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libudev1=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpg-wks-client', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-wks-client=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'dirmngr', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'dirmngr=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpgsm', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgsm=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gnupg-utils', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-utils=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpg-agent', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-agent=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpgconf', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgconf=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gnupg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'keyboxd', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'keyboxd=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpgv', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgv=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'distro-info=1.7ubuntu0.1'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libglib2.0-data', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-data=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libglib2.0-bin', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-bin=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gir1.2-glib-2.0', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'gir1.2-glib-2.0=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libglib2.0-0t64', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-0t64=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'ubuntu-pro-client-l10n', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client-l10n=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'ubuntu-pro-client', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'nftables', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'nftables=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libnftables1', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'libnftables1=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'python3-distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'python3-distro-info=1.7ubuntu0.1'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gnupg-l10n', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-l10n=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'landscape-common', 'old_version': '24.02-0ubuntu5.7', 'new_version': '26.02.2-0ubuntu1~24.04.1', 'pocket': 'updates', 'spec': 'landscape-common=26.02.2-0ubuntu1~24.04.1'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'snapd', 'old_version': '2.77.1+ubuntu24.04', 'new_version': '2.78+ubuntu24.04', 'pocket': 'updates', 'spec': 'snapd=2.78+ubuntu24.04'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'tmux', 'old_version': '3.4-1ubuntu0.1', 'new_version': '3.4-1ubuntu0.3', 'pocket': 'updates', 'spec': 'tmux=3.4-1ubuntu0.3'}) 
+skipping: [ubuntu-node-02]
+
+TASK [Show upgrade mode and planned changes for this run] **********************
+Wednesday 16 December 2026  16:26:43 +0530 (0:00:00.120)       0:00:31.831 **** 
+ok: [ubuntu-node-02] => {
+    "msg": [
+        "Run type: REAL RUN",
+        "Upgrade scope: security only (-security pocket)",
+        "Pending security updates: 0",
+        "Pending updates in all pockets: 35",
+        "Packages in scope for this run: []",
+        "Requested hotfixes: []"
+    ]
+}
+
+TASK [Apply security-only upgrades (default)] **********************************
+Wednesday 16 December 2026  16:26:43 +0530 (0:00:00.037)       0:00:31.869 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Apply full system upgrade across all configured pockets] *****************
+Wednesday 16 December 2026  16:26:44 +0530 (0:00:00.044)       0:00:31.913 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Apply urgent hotfix packages] ********************************************
+Wednesday 16 December 2026  16:26:44 +0530 (0:00:00.021)       0:00:31.934 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Gather package facts after patching] *************************************
+Wednesday 16 December 2026  16:26:44 +0530 (0:00:00.022)       0:00:31.956 **** 
+ok: [ubuntu-node-02]
+
+TASK [Save post-patch package versions] ****************************************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:01.349)       0:00:33.306 **** 
+ok: [ubuntu-node-02]
+
+TASK [Verify urgent hotfix minimum versions are satisfied] *********************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:00.082)       0:00:33.389 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Check whether /var/run/reboot-required exists] ***************************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:00.018)       0:00:33.408 **** 
+ok: [ubuntu-node-02]
+
+TASK [Report pending reboot when reboot_if_required is false] ******************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:00.368)       0:00:33.776 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Reboot host when required and explicitly permitted] **********************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:00.031)       0:00:33.808 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Wait for SSH to return after the reboot] *********************************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:00.028)       0:00:33.836 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Check the host is back and responsive after the reboot] ******************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:00.027)       0:00:33.863 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Show host status after reboot] *******************************************
+Wednesday 16 December 2026  16:26:45 +0530 (0:00:00.025)       0:00:33.889 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Check whether a reboot is still pending after this run] ******************
+Wednesday 16 December 2026  16:26:46 +0530 (0:00:00.024)       0:00:33.914 **** 
+ok: [ubuntu-node-02]
+
+TASK [Record patch and reboot status for the report] ***************************
+Wednesday 16 December 2026  16:26:46 +0530 (0:00:00.303)       0:00:34.217 **** 
+ok: [ubuntu-node-02]
+
+TASK [Read remaining pending security updates from the -security pocket] *******
+Wednesday 16 December 2026  16:26:46 +0530 (0:00:00.031)       0:00:34.249 **** 
+ok: [ubuntu-node-02]
+
+TASK [Fail if security updates are still pending (real runs)] ******************
+Wednesday 16 December 2026  16:26:47 +0530 (0:00:01.648)       0:00:35.898 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Verification passed: no security updates remain pending."
+}
+
+TASK [Report pending security updates seen in check mode] **********************
+Wednesday 16 December 2026  16:26:48 +0530 (0:00:00.030)       0:00:35.929 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Collect packages that changed during this run] ***************************
+Wednesday 16 December 2026  16:26:48 +0530 (0:00:00.018)       0:00:35.947 **** 
+included: /home/ubuntu/patching-project/tasks/collect_changes.yml for ubuntu-node-02
+
+TASK [Initialise the list of changed packages] *********************************
+Wednesday 16 December 2026  16:26:48 +0530 (0:00:00.031)       0:00:35.979 **** 
+ok: [ubuntu-node-02]
+
+TASK [Record packages that changed during this run (old to new version)] *******
+Wednesday 16 December 2026  16:26:48 +0530 (0:00:00.023)       0:00:36.002 **** 
+skipping: [ubuntu-node-02] => (item=adduser) 
+skipping: [ubuntu-node-02] => (item=apparmor) 
+skipping: [ubuntu-node-02] => (item=apport) 
+skipping: [ubuntu-node-02] => (item=apport-core-dump-handler) 
+skipping: [ubuntu-node-02] => (item=apport-symptoms) 
+skipping: [ubuntu-node-02] => (item=appstream) 
+skipping: [ubuntu-node-02] => (item=apt) 
+skipping: [ubuntu-node-02] => (item=apt-utils) 
+skipping: [ubuntu-node-02] => (item=base-files) 
+skipping: [ubuntu-node-02] => (item=base-passwd) 
+skipping: [ubuntu-node-02] => (item=bash) 
+skipping: [ubuntu-node-02] => (item=bash-completion) 
+skipping: [ubuntu-node-02] => (item=bc) 
+skipping: [ubuntu-node-02] => (item=bcache-tools) 
+skipping: [ubuntu-node-02] => (item=bind9-dnsutils) 
+skipping: [ubuntu-node-02] => (item=bind9-host) 
+skipping: [ubuntu-node-02] => (item=bind9-libs) 
+skipping: [ubuntu-node-02] => (item=bolt) 
+skipping: [ubuntu-node-02] => (item=bpfcc-tools) 
+skipping: [ubuntu-node-02] => (item=bpftrace) 
+skipping: [ubuntu-node-02] => (item=bsdextrautils) 
+skipping: [ubuntu-node-02] => (item=bsdutils) 
+skipping: [ubuntu-node-02] => (item=btrfs-progs) 
+skipping: [ubuntu-node-02] => (item=busybox-initramfs) 
+skipping: [ubuntu-node-02] => (item=busybox-static) 
+skipping: [ubuntu-node-02] => (item=byobu) 
+skipping: [ubuntu-node-02] => (item=ca-certificates) 
+skipping: [ubuntu-node-02] => (item=cloud-guest-utils) 
+skipping: [ubuntu-node-02] => (item=cloud-init) 
+skipping: [ubuntu-node-02] => (item=cloud-initramfs-copymods) 
+skipping: [ubuntu-node-02] => (item=cloud-initramfs-dyn-netconf) 
+skipping: [ubuntu-node-02] => (item=command-not-found) 
+skipping: [ubuntu-node-02] => (item=console-setup) 
+skipping: [ubuntu-node-02] => (item=console-setup-linux) 
+skipping: [ubuntu-node-02] => (item=coreutils) 
+skipping: [ubuntu-node-02] => (item=cpio) 
+skipping: [ubuntu-node-02] => (item=cron) 
+skipping: [ubuntu-node-02] => (item=cron-daemon-common) 
+skipping: [ubuntu-node-02] => (item=cryptsetup) 
+skipping: [ubuntu-node-02] => (item=cryptsetup-bin) 
+skipping: [ubuntu-node-02] => (item=cryptsetup-initramfs) 
+skipping: [ubuntu-node-02] => (item=curl) 
+skipping: [ubuntu-node-02] => (item=dash) 
+skipping: [ubuntu-node-02] => (item=dbus) 
+skipping: [ubuntu-node-02] => (item=dbus-bin) 
+skipping: [ubuntu-node-02] => (item=dbus-daemon) 
+skipping: [ubuntu-node-02] => (item=dbus-session-bus-common) 
+skipping: [ubuntu-node-02] => (item=dbus-system-bus-common) 
+skipping: [ubuntu-node-02] => (item=dbus-user-session) 
+skipping: [ubuntu-node-02] => (item=debconf) 
+skipping: [ubuntu-node-02] => (item=debconf-i18n) 
+skipping: [ubuntu-node-02] => (item=debianutils) 
+skipping: [ubuntu-node-02] => (item=dhcpcd-base) 
+skipping: [ubuntu-node-02] => (item=diffutils) 
+skipping: [ubuntu-node-02] => (item=dirmngr) 
+skipping: [ubuntu-node-02] => (item=distro-info) 
+skipping: [ubuntu-node-02] => (item=distro-info-data) 
+skipping: [ubuntu-node-02] => (item=dmeventd) 
+skipping: [ubuntu-node-02] => (item=dmidecode) 
+skipping: [ubuntu-node-02] => (item=dmsetup) 
+skipping: [ubuntu-node-02] => (item=dosfstools) 
+skipping: [ubuntu-node-02] => (item=dpkg) 
+skipping: [ubuntu-node-02] => (item=dracut-install) 
+skipping: [ubuntu-node-02] => (item=e2fsprogs) 
+skipping: [ubuntu-node-02] => (item=e2fsprogs-l10n) 
+skipping: [ubuntu-node-02] => (item=eatmydata) 
+skipping: [ubuntu-node-02] => (item=ed) 
+skipping: [ubuntu-node-02] => (item=efibootmgr) 
+skipping: [ubuntu-node-02] => (item=eject) 
+skipping: [ubuntu-node-02] => (item=ethtool) 
+skipping: [ubuntu-node-02] => (item=fdisk) 
+skipping: [ubuntu-node-02] => (item=file) 
+skipping: [ubuntu-node-02] => (item=finalrd) 
+skipping: [ubuntu-node-02] => (item=findutils) 
+skipping: [ubuntu-node-02] => (item=fontconfig-config) 
+skipping: [ubuntu-node-02] => (item=fonts-dejavu-core) 
+skipping: [ubuntu-node-02] => (item=fonts-dejavu-mono) 
+skipping: [ubuntu-node-02] => (item=fonts-ubuntu-console) 
+skipping: [ubuntu-node-02] => (item=friendly-recovery) 
+skipping: [ubuntu-node-02] => (item=ftp) 
+skipping: [ubuntu-node-02] => (item=fuse3) 
+skipping: [ubuntu-node-02] => (item=fwupd) 
+skipping: [ubuntu-node-02] => (item=fwupd-signed) 
+skipping: [ubuntu-node-02] => (item=gawk) 
+skipping: [ubuntu-node-02] => (item=gcc-14-base) 
+skipping: [ubuntu-node-02] => (item=gdisk) 
+skipping: [ubuntu-node-02] => (item=gettext-base) 
+skipping: [ubuntu-node-02] => (item=gir1.2-girepository-2.0) 
+skipping: [ubuntu-node-02] => (item=gir1.2-glib-2.0) 
+skipping: [ubuntu-node-02] => (item=gir1.2-packagekitglib-1.0) 
+skipping: [ubuntu-node-02] => (item=git) 
+skipping: [ubuntu-node-02] => (item=git-man) 
+skipping: [ubuntu-node-02] => (item=gnupg) 
+skipping: [ubuntu-node-02] => (item=gnupg-l10n) 
+skipping: [ubuntu-node-02] => (item=gnupg-utils) 
+skipping: [ubuntu-node-02] => (item=gpg) 
+skipping: [ubuntu-node-02] => (item=gpg-agent) 
+skipping: [ubuntu-node-02] => (item=gpg-wks-client) 
+skipping: [ubuntu-node-02] => (item=gpgconf) 
+skipping: [ubuntu-node-02] => (item=gpgsm) 
+skipping: [ubuntu-node-02] => (item=gpgv) 
+skipping: [ubuntu-node-02] => (item=grep) 
+skipping: [ubuntu-node-02] => (item=groff-base) 
+skipping: [ubuntu-node-02] => (item=grub-common) 
+skipping: [ubuntu-node-02] => (item=grub-efi-amd64-bin) 
+skipping: [ubuntu-node-02] => (item=grub-efi-amd64-signed) 
+skipping: [ubuntu-node-02] => (item=grub-gfxpayload-lists) 
+skipping: [ubuntu-node-02] => (item=grub-pc) 
+skipping: [ubuntu-node-02] => (item=grub-pc-bin) 
+skipping: [ubuntu-node-02] => (item=grub2-common) 
+skipping: [ubuntu-node-02] => (item=gzip) 
+skipping: [ubuntu-node-02] => (item=hdparm) 
+skipping: [ubuntu-node-02] => (item=hostname) 
+skipping: [ubuntu-node-02] => (item=htop) 
+skipping: [ubuntu-node-02] => (item=hwdata) 
+skipping: [ubuntu-node-02] => (item=ibverbs-providers) 
+skipping: [ubuntu-node-02] => (item=ieee-data) 
+skipping: [ubuntu-node-02] => (item=inetutils-telnet) 
+skipping: [ubuntu-node-02] => (item=info) 
+skipping: [ubuntu-node-02] => (item=init) 
+skipping: [ubuntu-node-02] => (item=init-system-helpers) 
+skipping: [ubuntu-node-02] => (item=initramfs-tools) 
+skipping: [ubuntu-node-02] => (item=initramfs-tools-bin) 
+skipping: [ubuntu-node-02] => (item=initramfs-tools-core) 
+skipping: [ubuntu-node-02] => (item=install-info) 
+skipping: [ubuntu-node-02] => (item=iproute2) 
+skipping: [ubuntu-node-02] => (item=iptables) 
+skipping: [ubuntu-node-02] => (item=iputils-ping) 
+skipping: [ubuntu-node-02] => (item=iputils-tracepath) 
+skipping: [ubuntu-node-02] => (item=iso-codes) 
+skipping: [ubuntu-node-02] => (item=jq) 
+skipping: [ubuntu-node-02] => (item=kbd) 
+skipping: [ubuntu-node-02] => (item=keyboard-configuration) 
+skipping: [ubuntu-node-02] => (item=keyboxd) 
+skipping: [ubuntu-node-02] => (item=klibc-utils) 
+skipping: [ubuntu-node-02] => (item=kmod) 
+skipping: [ubuntu-node-02] => (item=kpartx) 
+skipping: [ubuntu-node-02] => (item=krb5-locales) 
+skipping: [ubuntu-node-02] => (item=landscape-common) 
+skipping: [ubuntu-node-02] => (item=less) 
+skipping: [ubuntu-node-02] => (item=libacl1) 
+skipping: [ubuntu-node-02] => (item=libaio1t64) 
+skipping: [ubuntu-node-02] => (item=libaom3) 
+skipping: [ubuntu-node-02] => (item=libapparmor1) 
+skipping: [ubuntu-node-02] => (item=libappstream5) 
+skipping: [ubuntu-node-02] => (item=libapt-pkg6.0t64) 
+skipping: [ubuntu-node-02] => (item=libarchive13t64) 
+skipping: [ubuntu-node-02] => (item=libargon2-1) 
+skipping: [ubuntu-node-02] => (item=libassuan0) 
+skipping: [ubuntu-node-02] => (item=libatasmart4) 
+skipping: [ubuntu-node-02] => (item=libatm1t64) 
+skipping: [ubuntu-node-02] => (item=libattr1) 
+skipping: [ubuntu-node-02] => (item=libaudit-common) 
+skipping: [ubuntu-node-02] => (item=libaudit1) 
+skipping: [ubuntu-node-02] => (item=libblkid1) 
+skipping: [ubuntu-node-02] => (item=libblockdev-crypto3) 
+skipping: [ubuntu-node-02] => (item=libblockdev-fs3) 
+skipping: [ubuntu-node-02] => (item=libblockdev-loop3) 
+skipping: [ubuntu-node-02] => (item=libblockdev-mdraid3) 
+skipping: [ubuntu-node-02] => (item=libblockdev-nvme3) 
+skipping: [ubuntu-node-02] => (item=libblockdev-part3) 
+skipping: [ubuntu-node-02] => (item=libblockdev-swap3) 
+skipping: [ubuntu-node-02] => (item=libblockdev-utils3) 
+skipping: [ubuntu-node-02] => (item=libblockdev3) 
+skipping: [ubuntu-node-02] => (item=libbpf1) 
+skipping: [ubuntu-node-02] => (item=libbpfcc) 
+skipping: [ubuntu-node-02] => (item=libbrotli1) 
+skipping: [ubuntu-node-02] => (item=libbsd0) 
+skipping: [ubuntu-node-02] => (item=libbytesize-common) 
+skipping: [ubuntu-node-02] => (item=libbytesize1) 
+skipping: [ubuntu-node-02] => (item=libbz2-1.0) 
+skipping: [ubuntu-node-02] => (item=libc-bin) 
+skipping: [ubuntu-node-02] => (item=libc-dev-bin) 
+skipping: [ubuntu-node-02] => (item=libc-devtools) 
+skipping: [ubuntu-node-02] => (item=libc6) 
+skipping: [ubuntu-node-02] => (item=libc6-dev) 
+skipping: [ubuntu-node-02] => (item=libcap-ng0) 
+skipping: [ubuntu-node-02] => (item=libcap2) 
+skipping: [ubuntu-node-02] => (item=libcap2-bin) 
+skipping: [ubuntu-node-02] => (item=libcbor0.10) 
+skipping: [ubuntu-node-02] => (item=libclang-cpp18) 
+skipping: [ubuntu-node-02] => (item=libclang1-18) 
+skipping: [ubuntu-node-02] => (item=libcom-err2) 
+skipping: [ubuntu-node-02] => (item=libcrypt-dev) 
+skipping: [ubuntu-node-02] => (item=libcrypt1) 
+skipping: [ubuntu-node-02] => (item=libcryptsetup12) 
+skipping: [ubuntu-node-02] => (item=libcurl3t64-gnutls) 
+skipping: [ubuntu-node-02] => (item=libcurl4t64) 
+skipping: [ubuntu-node-02] => (item=libdb5.3t64) 
+skipping: [ubuntu-node-02] => (item=libdbus-1-3) 
+skipping: [ubuntu-node-02] => (item=libdebconfclient0) 
+skipping: [ubuntu-node-02] => (item=libdeflate0) 
+skipping: [ubuntu-node-02] => (item=libdevmapper-event1.02.1) 
+skipping: [ubuntu-node-02] => (item=libdevmapper1.02.1) 
+skipping: [ubuntu-node-02] => (item=libdrm-amdgpu1) 
+skipping: [ubuntu-node-02] => (item=libdrm-common) 
+skipping: [ubuntu-node-02] => (item=libdrm2) 
+skipping: [ubuntu-node-02] => (item=libduktape207) 
+skipping: [ubuntu-node-02] => (item=libdw1t64) 
+skipping: [ubuntu-node-02] => (item=libeatmydata1) 
+skipping: [ubuntu-node-02] => (item=libedit2) 
+skipping: [ubuntu-node-02] => (item=libefiboot1t64) 
+skipping: [ubuntu-node-02] => (item=libefivar1t64) 
+skipping: [ubuntu-node-02] => (item=libelf1t64) 
+skipping: [ubuntu-node-02] => (item=liberror-perl) 
+skipping: [ubuntu-node-02] => (item=libestr0) 
+skipping: [ubuntu-node-02] => (item=libevdev2) 
+skipping: [ubuntu-node-02] => (item=libevent-core-2.1-7t64) 
+skipping: [ubuntu-node-02] => (item=libexpat1) 
+skipping: [ubuntu-node-02] => (item=libext2fs2t64) 
+skipping: [ubuntu-node-02] => (item=libfastjson4) 
+skipping: [ubuntu-node-02] => (item=libfdisk1) 
+skipping: [ubuntu-node-02] => (item=libffi8) 
+skipping: [ubuntu-node-02] => (item=libfido2-1) 
+skipping: [ubuntu-node-02] => (item=libflashrom1) 
+skipping: [ubuntu-node-02] => (item=libfontconfig1) 
+skipping: [ubuntu-node-02] => (item=libfreetype6) 
+skipping: [ubuntu-node-02] => (item=libfribidi0) 
+skipping: [ubuntu-node-02] => (item=libftdi1-2) 
+skipping: [ubuntu-node-02] => (item=libfuse3-3) 
+skipping: [ubuntu-node-02] => (item=libfwupd3) 
+skipping: [ubuntu-node-02] => (item=libgcc-s1) 
+skipping: [ubuntu-node-02] => (item=libgcrypt20) 
+skipping: [ubuntu-node-02] => (item=libgd3) 
+skipping: [ubuntu-node-02] => (item=libgdbm-compat4t64) 
+skipping: [ubuntu-node-02] => (item=libgdbm6t64) 
+skipping: [ubuntu-node-02] => (item=libgirepository-1.0-1) 
+skipping: [ubuntu-node-02] => (item=libglib2.0-0t64) 
+skipping: [ubuntu-node-02] => (item=libglib2.0-bin) 
+skipping: [ubuntu-node-02] => (item=libglib2.0-data) 
+skipping: [ubuntu-node-02] => (item=libgmp10) 
+skipping: [ubuntu-node-02] => (item=libgnutls30t64) 
+skipping: [ubuntu-node-02] => (item=libgpg-error-l10n) 
+skipping: [ubuntu-node-02] => (item=libgpg-error0) 
+skipping: [ubuntu-node-02] => (item=libgpgme11t64) 
+skipping: [ubuntu-node-02] => (item=libgpm2) 
+skipping: [ubuntu-node-02] => (item=libgssapi-krb5-2) 
+skipping: [ubuntu-node-02] => (item=libgstreamer1.0-0) 
+skipping: [ubuntu-node-02] => (item=libgudev-1.0-0) 
+skipping: [ubuntu-node-02] => (item=libheif-plugin-aomdec) 
+skipping: [ubuntu-node-02] => (item=libheif-plugin-aomenc) 
+skipping: [ubuntu-node-02] => (item=libheif1) 
+skipping: [ubuntu-node-02] => (item=libhogweed6t64) 
+skipping: [ubuntu-node-02] => (item=libibverbs1) 
+skipping: [ubuntu-node-02] => (item=libicu74) 
+skipping: [ubuntu-node-02] => (item=libidn2-0) 
+skipping: [ubuntu-node-02] => (item=libinih1) 
+skipping: [ubuntu-node-02] => (item=libintl-perl) 
+skipping: [ubuntu-node-02] => (item=libintl-xs-perl) 
+skipping: [ubuntu-node-02] => (item=libip4tc2) 
+skipping: [ubuntu-node-02] => (item=libip6tc2) 
+skipping: [ubuntu-node-02] => (item=libisns0t64) 
+skipping: [ubuntu-node-02] => (item=libjansson4) 
+skipping: [ubuntu-node-02] => (item=libjbig0) 
+skipping: [ubuntu-node-02] => (item=libjcat1) 
+skipping: [ubuntu-node-02] => (item=libjpeg-turbo8) 
+skipping: [ubuntu-node-02] => (item=libjpeg8) 
+skipping: [ubuntu-node-02] => (item=libjq1) 
+skipping: [ubuntu-node-02] => (item=libjson-c5) 
+skipping: [ubuntu-node-02] => (item=libjson-glib-1.0-0) 
+skipping: [ubuntu-node-02] => (item=libjson-glib-1.0-common) 
+skipping: [ubuntu-node-02] => (item=libk5crypto3) 
+skipping: [ubuntu-node-02] => (item=libkeyutils1) 
+skipping: [ubuntu-node-02] => (item=libklibc) 
+skipping: [ubuntu-node-02] => (item=libkmod2) 
+skipping: [ubuntu-node-02] => (item=libkrb5-3) 
+skipping: [ubuntu-node-02] => (item=libkrb5support0) 
+skipping: [ubuntu-node-02] => (item=libksba8) 
+skipping: [ubuntu-node-02] => (item=libldap-common) 
+skipping: [ubuntu-node-02] => (item=libldap2) 
+skipping: [ubuntu-node-02] => (item=liblerc4) 
+skipping: [ubuntu-node-02] => (item=libllvm18) 
+skipping: [ubuntu-node-02] => (item=liblmdb0) 
+skipping: [ubuntu-node-02] => (item=liblocale-gettext-perl) 
+skipping: [ubuntu-node-02] => (item=liblvm2cmd2.03) 
+skipping: [ubuntu-node-02] => (item=liblz4-1) 
+skipping: [ubuntu-node-02] => (item=liblzma5) 
+skipping: [ubuntu-node-02] => (item=liblzo2-2) 
+skipping: [ubuntu-node-02] => (item=libmagic-mgc) 
+skipping: [ubuntu-node-02] => (item=libmagic1t64) 
+skipping: [ubuntu-node-02] => (item=libmaxminddb0) 
+skipping: [ubuntu-node-02] => (item=libmbim-glib4) 
+skipping: [ubuntu-node-02] => (item=libmbim-proxy) 
+skipping: [ubuntu-node-02] => (item=libmbim-utils) 
+skipping: [ubuntu-node-02] => (item=libmd0) 
+skipping: [ubuntu-node-02] => (item=libmm-glib0) 
+skipping: [ubuntu-node-02] => (item=libmnl0) 
+skipping: [ubuntu-node-02] => (item=libmodule-find-perl) 
+skipping: [ubuntu-node-02] => (item=libmodule-scandeps-perl) 
+skipping: [ubuntu-node-02] => (item=libmount1) 
+skipping: [ubuntu-node-02] => (item=libmpfr6) 
+skipping: [ubuntu-node-02] => (item=libmspack0t64) 
+skipping: [ubuntu-node-02] => (item=libncurses6) 
+skipping: [ubuntu-node-02] => (item=libncursesw6) 
+skipping: [ubuntu-node-02] => (item=libnetfilter-conntrack3) 
+skipping: [ubuntu-node-02] => (item=libnetplan1) 
+skipping: [ubuntu-node-02] => (item=libnettle8t64) 
+skipping: [ubuntu-node-02] => (item=libnewt0.52) 
+skipping: [ubuntu-node-02] => (item=libnfnetlink0) 
+skipping: [ubuntu-node-02] => (item=libnftables1) 
+skipping: [ubuntu-node-02] => (item=libnftnl11) 
+skipping: [ubuntu-node-02] => (item=libnghttp2-14) 
+skipping: [ubuntu-node-02] => (item=libnl-3-200) 
+skipping: [ubuntu-node-02] => (item=libnl-genl-3-200) 
+skipping: [ubuntu-node-02] => (item=libnl-route-3-200) 
+skipping: [ubuntu-node-02] => (item=libnpth0t64) 
+skipping: [ubuntu-node-02] => (item=libnspr4) 
+skipping: [ubuntu-node-02] => (item=libnss-systemd) 
+skipping: [ubuntu-node-02] => (item=libnss3) 
+skipping: [ubuntu-node-02] => (item=libntfs-3g89t64) 
+skipping: [ubuntu-node-02] => (item=libnuma1) 
+skipping: [ubuntu-node-02] => (item=libnvme1t64) 
+skipping: [ubuntu-node-02] => (item=libonig5) 
+skipping: [ubuntu-node-02] => (item=libopeniscsiusr) 
+skipping: [ubuntu-node-02] => (item=libp11-kit0) 
+skipping: [ubuntu-node-02] => (item=libpackagekit-glib2-18) 
+skipping: [ubuntu-node-02] => (item=libpam-cap) 
+skipping: [ubuntu-node-02] => (item=libpam-modules) 
+skipping: [ubuntu-node-02] => (item=libpam-modules-bin) 
+skipping: [ubuntu-node-02] => (item=libpam-runtime) 
+skipping: [ubuntu-node-02] => (item=libpam-systemd) 
+skipping: [ubuntu-node-02] => (item=libpam0g) 
+skipping: [ubuntu-node-02] => (item=libparted2t64) 
+skipping: [ubuntu-node-02] => (item=libpcap0.8t64) 
+skipping: [ubuntu-node-02] => (item=libpci3) 
+skipping: [ubuntu-node-02] => (item=libpcre2-8-0) 
+skipping: [ubuntu-node-02] => (item=libperl5.38t64) 
+skipping: [ubuntu-node-02] => (item=libpipeline1) 
+skipping: [ubuntu-node-02] => (item=libplymouth5) 
+skipping: [ubuntu-node-02] => (item=libpng16-16t64) 
+skipping: [ubuntu-node-02] => (item=libpolkit-agent-1-0) 
+skipping: [ubuntu-node-02] => (item=libpolkit-gobject-1-0) 
+skipping: [ubuntu-node-02] => (item=libpopt0) 
+skipping: [ubuntu-node-02] => (item=libproc-processtable-perl) 
+skipping: [ubuntu-node-02] => (item=libproc2-0) 
+skipping: [ubuntu-node-02] => (item=libprotobuf-c1) 
+skipping: [ubuntu-node-02] => (item=libpsl5t64) 
+skipping: [ubuntu-node-02] => (item=libpython3-stdlib) 
+skipping: [ubuntu-node-02] => (item=libpython3.12-minimal) 
+skipping: [ubuntu-node-02] => (item=libpython3.12-stdlib) 
+skipping: [ubuntu-node-02] => (item=libpython3.12t64) 
+skipping: [ubuntu-node-02] => (item=libqmi-glib5) 
+skipping: [ubuntu-node-02] => (item=libqmi-proxy) 
+skipping: [ubuntu-node-02] => (item=libqmi-utils) 
+skipping: [ubuntu-node-02] => (item=libqrtr-glib0) 
+skipping: [ubuntu-node-02] => (item=libreadline8t64) 
+skipping: [ubuntu-node-02] => (item=libreiserfscore0t64) 
+skipping: [ubuntu-node-02] => (item=librtmp1) 
+skipping: [ubuntu-node-02] => (item=libsasl2-2) 
+skipping: [ubuntu-node-02] => (item=libsasl2-modules) 
+skipping: [ubuntu-node-02] => (item=libsasl2-modules-db) 
+skipping: [ubuntu-node-02] => (item=libseccomp2) 
+skipping: [ubuntu-node-02] => (item=libselinux1) 
+skipping: [ubuntu-node-02] => (item=libsemanage-common) 
+skipping: [ubuntu-node-02] => (item=libsemanage2) 
+skipping: [ubuntu-node-02] => (item=libsensors-config) 
+skipping: [ubuntu-node-02] => (item=libsensors5) 
+skipping: [ubuntu-node-02] => (item=libsepol2) 
+skipping: [ubuntu-node-02] => (item=libsgutils2-1.46-2) 
+skipping: [ubuntu-node-02] => (item=libsharpyuv0) 
+skipping: [ubuntu-node-02] => (item=libsigsegv2) 
+skipping: [ubuntu-node-02] => (item=libslang2) 
+skipping: [ubuntu-node-02] => (item=libsmartcols1) 
+skipping: [ubuntu-node-02] => (item=libsodium23) 
+skipping: [ubuntu-node-02] => (item=libsort-naturally-perl) 
+skipping: [ubuntu-node-02] => (item=libsqlite3-0) 
+skipping: [ubuntu-node-02] => (item=libss2) 
+skipping: [ubuntu-node-02] => (item=libssh-4) 
+skipping: [ubuntu-node-02] => (item=libssl3t64) 
+skipping: [ubuntu-node-02] => (item=libstdc++6) 
+skipping: [ubuntu-node-02] => (item=libstemmer0d) 
+skipping: [ubuntu-node-02] => (item=libsystemd-shared) 
+skipping: [ubuntu-node-02] => (item=libsystemd0) 
+skipping: [ubuntu-node-02] => (item=libtasn1-6) 
+skipping: [ubuntu-node-02] => (item=libtcl8.6) 
+skipping: [ubuntu-node-02] => (item=libterm-readkey-perl) 
+skipping: [ubuntu-node-02] => (item=libtext-charwidth-perl) 
+skipping: [ubuntu-node-02] => (item=libtext-iconv-perl) 
+skipping: [ubuntu-node-02] => (item=libtext-wrapi18n-perl) 
+skipping: [ubuntu-node-02] => (item=libtiff6) 
+skipping: [ubuntu-node-02] => (item=libtinfo6) 
+skipping: [ubuntu-node-02] => (item=libtirpc-common) 
+skipping: [ubuntu-node-02] => (item=libtirpc3t64) 
+skipping: [ubuntu-node-02] => (item=libtraceevent1) 
+skipping: [ubuntu-node-02] => (item=libtraceevent1-plugin) 
+skipping: [ubuntu-node-02] => (item=libtracefs1) 
+skipping: [ubuntu-node-02] => (item=libtss2-esys-3.0.2-0t64) 
+skipping: [ubuntu-node-02] => (item=libtss2-mu-4.0.1-0t64) 
+skipping: [ubuntu-node-02] => (item=libtss2-sys1t64) 
+skipping: [ubuntu-node-02] => (item=libtss2-tcti-cmd0t64) 
+skipping: [ubuntu-node-02] => (item=libtss2-tcti-device0t64) 
+skipping: [ubuntu-node-02] => (item=libtss2-tcti-mssim0t64) 
+skipping: [ubuntu-node-02] => (item=libtss2-tcti-swtpm0t64) 
+skipping: [ubuntu-node-02] => (item=libuchardet0) 
+skipping: [ubuntu-node-02] => (item=libudev1) 
+skipping: [ubuntu-node-02] => (item=libudisks2-0) 
+skipping: [ubuntu-node-02] => (item=libunistring5) 
+skipping: [ubuntu-node-02] => (item=libunwind8) 
+skipping: [ubuntu-node-02] => (item=liburcu8t64) 
+skipping: [ubuntu-node-02] => (item=libusb-1.0-0) 
+skipping: [ubuntu-node-02] => (item=libutempter0) 
+skipping: [ubuntu-node-02] => (item=libuuid1) 
+skipping: [ubuntu-node-02] => (item=libuv1t64) 
+skipping: [ubuntu-node-02] => (item=libvolume-key1) 
+skipping: [ubuntu-node-02] => (item=libwebp7) 
+skipping: [ubuntu-node-02] => (item=libwrap0) 
+skipping: [ubuntu-node-02] => (item=libx11-6) 
+skipping: [ubuntu-node-02] => (item=libx11-data) 
+skipping: [ubuntu-node-02] => (item=libxau6) 
+skipping: [ubuntu-node-02] => (item=libxcb1) 
+skipping: [ubuntu-node-02] => (item=libxdmcp6) 
+skipping: [ubuntu-node-02] => (item=libxext6) 
+skipping: [ubuntu-node-02] => (item=libxkbcommon0) 
+skipping: [ubuntu-node-02] => (item=libxml2) 
+skipping: [ubuntu-node-02] => (item=libxmlb2) 
+skipping: [ubuntu-node-02] => (item=libxmlsec1t64) 
+skipping: [ubuntu-node-02] => (item=libxmlsec1t64-openssl) 
+skipping: [ubuntu-node-02] => (item=libxmuu1) 
+skipping: [ubuntu-node-02] => (item=libxpm4) 
+skipping: [ubuntu-node-02] => (item=libxslt1.1) 
+skipping: [ubuntu-node-02] => (item=libxtables12) 
+skipping: [ubuntu-node-02] => (item=libxxhash0) 
+skipping: [ubuntu-node-02] => (item=libyaml-0-2) 
+skipping: [ubuntu-node-02] => (item=libzstd1) 
+skipping: [ubuntu-node-02] => (item=linux-base) 
+skipping: [ubuntu-node-02] => (item=linux-headers-6.8.0-147) 
+skipping: [ubuntu-node-02] => (item=linux-headers-6.8.0-147-generic) 
+skipping: [ubuntu-node-02] => (item=linux-headers-6.8.0-155) 
+skipping: [ubuntu-node-02] => (item=linux-headers-6.8.0-155-generic) 
+skipping: [ubuntu-node-02] => (item=linux-headers-generic) 
+skipping: [ubuntu-node-02] => (item=linux-headers-virtual) 
+skipping: [ubuntu-node-02] => (item=linux-image-6.8.0-147-generic) 
+skipping: [ubuntu-node-02] => (item=linux-image-6.8.0-155-generic) 
+skipping: [ubuntu-node-02] => (item=linux-image-virtual) 
+skipping: [ubuntu-node-02] => (item=linux-libc-dev) 
+skipping: [ubuntu-node-02] => (item=linux-modules-6.8.0-147-generic) 
+skipping: [ubuntu-node-02] => (item=linux-modules-6.8.0-155-generic) 
+skipping: [ubuntu-node-02] => (item=linux-tools-6.8.0-147) 
+skipping: [ubuntu-node-02] => (item=linux-tools-6.8.0-147-generic) 
+skipping: [ubuntu-node-02] => (item=linux-tools-6.8.0-155) 
+skipping: [ubuntu-node-02] => (item=linux-tools-6.8.0-155-generic) 
+skipping: [ubuntu-node-02] => (item=linux-tools-common) 
+skipping: [ubuntu-node-02] => (item=linux-virtual) 
+skipping: [ubuntu-node-02] => (item=locales) 
+skipping: [ubuntu-node-02] => (item=login) 
+skipping: [ubuntu-node-02] => (item=logrotate) 
+skipping: [ubuntu-node-02] => (item=logsave) 
+skipping: [ubuntu-node-02] => (item=lsb-release) 
+skipping: [ubuntu-node-02] => (item=lshw) 
+skipping: [ubuntu-node-02] => (item=lsof) 
+skipping: [ubuntu-node-02] => (item=lvm2) 
+skipping: [ubuntu-node-02] => (item=lxd-agent-loader) 
+skipping: [ubuntu-node-02] => (item=lxd-installer) 
+skipping: [ubuntu-node-02] => (item=man-db) 
+skipping: [ubuntu-node-02] => (item=manpages) 
+skipping: [ubuntu-node-02] => (item=manpages-dev) 
+skipping: [ubuntu-node-02] => (item=mawk) 
+skipping: [ubuntu-node-02] => (item=mdadm) 
+skipping: [ubuntu-node-02] => (item=media-types) 
+skipping: [ubuntu-node-02] => (item=modemmanager) 
+skipping: [ubuntu-node-02] => (item=mokutil) 
+skipping: [ubuntu-node-02] => (item=motd-news-config) 
+skipping: [ubuntu-node-02] => (item=mount) 
+skipping: [ubuntu-node-02] => (item=mtr-tiny) 
+skipping: [ubuntu-node-02] => (item=multipath-tools) 
+skipping: [ubuntu-node-02] => (item=nano) 
+skipping: [ubuntu-node-02] => (item=ncurses-base) 
+skipping: [ubuntu-node-02] => (item=ncurses-bin) 
+skipping: [ubuntu-node-02] => (item=ncurses-term) 
+skipping: [ubuntu-node-02] => (item=needrestart) 
+skipping: [ubuntu-node-02] => (item=netbase) 
+skipping: [ubuntu-node-02] => (item=netcat-openbsd) 
+skipping: [ubuntu-node-02] => (item=netplan-generator) 
+skipping: [ubuntu-node-02] => (item=netplan.io) 
+skipping: [ubuntu-node-02] => (item=networkd-dispatcher) 
+skipping: [ubuntu-node-02] => (item=nftables) 
+skipping: [ubuntu-node-02] => (item=ntfs-3g) 
+skipping: [ubuntu-node-02] => (item=numactl) 
+skipping: [ubuntu-node-02] => (item=open-iscsi) 
+skipping: [ubuntu-node-02] => (item=open-vm-tools) 
+skipping: [ubuntu-node-02] => (item=openssh-client) 
+skipping: [ubuntu-node-02] => (item=openssh-server) 
+skipping: [ubuntu-node-02] => (item=openssh-sftp-server) 
+skipping: [ubuntu-node-02] => (item=openssl) 
+skipping: [ubuntu-node-02] => (item=os-prober) 
+skipping: [ubuntu-node-02] => (item=overlayroot) 
+skipping: [ubuntu-node-02] => (item=packagekit) 
+skipping: [ubuntu-node-02] => (item=packagekit-tools) 
+skipping: [ubuntu-node-02] => (item=parted) 
+skipping: [ubuntu-node-02] => (item=passwd) 
+skipping: [ubuntu-node-02] => (item=pastebinit) 
+skipping: [ubuntu-node-02] => (item=patch) 
+skipping: [ubuntu-node-02] => (item=pci.ids) 
+skipping: [ubuntu-node-02] => (item=pciutils) 
+skipping: [ubuntu-node-02] => (item=perl) 
+skipping: [ubuntu-node-02] => (item=perl-base) 
+skipping: [ubuntu-node-02] => (item=perl-modules-5.38) 
+skipping: [ubuntu-node-02] => (item=pinentry-curses) 
+skipping: [ubuntu-node-02] => (item=plymouth) 
+skipping: [ubuntu-node-02] => (item=plymouth-theme-ubuntu-text) 
+skipping: [ubuntu-node-02] => (item=polkitd) 
+skipping: [ubuntu-node-02] => (item=pollinate) 
+skipping: [ubuntu-node-02] => (item=powermgmt-base) 
+skipping: [ubuntu-node-02] => (item=procps) 
+skipping: [ubuntu-node-02] => (item=psmisc) 
+skipping: [ubuntu-node-02] => (item=publicsuffix) 
+skipping: [ubuntu-node-02] => (item=python-apt-common) 
+skipping: [ubuntu-node-02] => (item=python-babel-localedata) 
+skipping: [ubuntu-node-02] => (item=python3) 
+skipping: [ubuntu-node-02] => (item=python3-apport) 
+skipping: [ubuntu-node-02] => (item=python3-apt) 
+skipping: [ubuntu-node-02] => (item=python3-attr) 
+skipping: [ubuntu-node-02] => (item=python3-automat) 
+skipping: [ubuntu-node-02] => (item=python3-babel) 
+skipping: [ubuntu-node-02] => (item=python3-bcrypt) 
+skipping: [ubuntu-node-02] => (item=python3-blinker) 
+skipping: [ubuntu-node-02] => (item=python3-boto3) 
+skipping: [ubuntu-node-02] => (item=python3-botocore) 
+skipping: [ubuntu-node-02] => (item=python3-bpfcc) 
+skipping: [ubuntu-node-02] => (item=python3-certifi) 
+skipping: [ubuntu-node-02] => (item=python3-cffi-backend) 
+skipping: [ubuntu-node-02] => (item=python3-chardet) 
+skipping: [ubuntu-node-02] => (item=python3-click) 
+skipping: [ubuntu-node-02] => (item=python3-colorama) 
+skipping: [ubuntu-node-02] => (item=python3-commandnotfound) 
+skipping: [ubuntu-node-02] => (item=python3-configobj) 
+skipping: [ubuntu-node-02] => (item=python3-constantly) 
+skipping: [ubuntu-node-02] => (item=python3-cryptography) 
+skipping: [ubuntu-node-02] => (item=python3-dateutil) 
+skipping: [ubuntu-node-02] => (item=python3-dbus) 
+skipping: [ubuntu-node-02] => (item=python3-debconf) 
+skipping: [ubuntu-node-02] => (item=python3-debian) 
+skipping: [ubuntu-node-02] => (item=python3-distro) 
+skipping: [ubuntu-node-02] => (item=python3-distro-info) 
+skipping: [ubuntu-node-02] => (item=python3-distupgrade) 
+skipping: [ubuntu-node-02] => (item=python3-gdbm) 
+skipping: [ubuntu-node-02] => (item=python3-gi) 
+skipping: [ubuntu-node-02] => (item=python3-hamcrest) 
+skipping: [ubuntu-node-02] => (item=python3-httplib2) 
+skipping: [ubuntu-node-02] => (item=python3-hyperlink) 
+skipping: [ubuntu-node-02] => (item=python3-idna) 
+skipping: [ubuntu-node-02] => (item=python3-incremental) 
+skipping: [ubuntu-node-02] => (item=python3-jinja2) 
+skipping: [ubuntu-node-02] => (item=python3-jmespath) 
+skipping: [ubuntu-node-02] => (item=python3-json-pointer) 
+skipping: [ubuntu-node-02] => (item=python3-jsonpatch) 
+skipping: [ubuntu-node-02] => (item=python3-jsonschema) 
+skipping: [ubuntu-node-02] => (item=python3-jwt) 
+skipping: [ubuntu-node-02] => (item=python3-launchpadlib) 
+skipping: [ubuntu-node-02] => (item=python3-lazr.restfulclient) 
+skipping: [ubuntu-node-02] => (item=python3-lazr.uri) 
+skipping: [ubuntu-node-02] => (item=python3-magic) 
+skipping: [ubuntu-node-02] => (item=python3-markdown-it) 
+skipping: [ubuntu-node-02] => (item=python3-markupsafe) 
+skipping: [ubuntu-node-02] => (item=python3-mdurl) 
+skipping: [ubuntu-node-02] => (item=python3-minimal) 
+skipping: [ubuntu-node-02] => (item=python3-netaddr) 
+skipping: [ubuntu-node-02] => (item=python3-netifaces) 
+skipping: [ubuntu-node-02] => (item=python3-netplan) 
+skipping: [ubuntu-node-02] => (item=python3-newt) 
+skipping: [ubuntu-node-02] => (item=python3-oauthlib) 
+skipping: [ubuntu-node-02] => (item=python3-openssl) 
+skipping: [ubuntu-node-02] => (item=python3-packaging) 
+skipping: [ubuntu-node-02] => (item=python3-pexpect) 
+skipping: [ubuntu-node-02] => (item=python3-pkg-resources) 
+skipping: [ubuntu-node-02] => (item=python3-problem-report) 
+skipping: [ubuntu-node-02] => (item=python3-ptyprocess) 
+skipping: [ubuntu-node-02] => (item=python3-pyasn1) 
+skipping: [ubuntu-node-02] => (item=python3-pyasn1-modules) 
+skipping: [ubuntu-node-02] => (item=python3-pygments) 
+skipping: [ubuntu-node-02] => (item=python3-pyparsing) 
+skipping: [ubuntu-node-02] => (item=python3-pyrsistent) 
+skipping: [ubuntu-node-02] => (item=python3-requests) 
+skipping: [ubuntu-node-02] => (item=python3-rich) 
+skipping: [ubuntu-node-02] => (item=python3-s3transfer) 
+skipping: [ubuntu-node-02] => (item=python3-serial) 
+skipping: [ubuntu-node-02] => (item=python3-service-identity) 
+skipping: [ubuntu-node-02] => (item=python3-setuptools) 
+skipping: [ubuntu-node-02] => (item=python3-six) 
+skipping: [ubuntu-node-02] => (item=python3-software-properties) 
+skipping: [ubuntu-node-02] => (item=python3-systemd) 
+skipping: [ubuntu-node-02] => (item=python3-twisted) 
+skipping: [ubuntu-node-02] => (item=python3-typing-extensions) 
+skipping: [ubuntu-node-02] => (item=python3-tz) 
+skipping: [ubuntu-node-02] => (item=python3-update-manager) 
+skipping: [ubuntu-node-02] => (item=python3-urllib3) 
+skipping: [ubuntu-node-02] => (item=python3-wadllib) 
+skipping: [ubuntu-node-02] => (item=python3-yaml) 
+skipping: [ubuntu-node-02] => (item=python3-zope.interface) 
+skipping: [ubuntu-node-02] => (item=python3.12) 
+skipping: [ubuntu-node-02] => (item=python3.12-minimal) 
+skipping: [ubuntu-node-02] => (item=readline-common) 
+skipping: [ubuntu-node-02] => (item=rpcsvc-proto) 
+skipping: [ubuntu-node-02] => (item=rsync) 
+skipping: [ubuntu-node-02] => (item=rsyslog) 
+skipping: [ubuntu-node-02] => (item=run-one) 
+skipping: [ubuntu-node-02] => (item=sbsigntool) 
+skipping: [ubuntu-node-02] => (item=screen) 
+skipping: [ubuntu-node-02] => (item=secureboot-db) 
+skipping: [ubuntu-node-02] => (item=sed) 
+skipping: [ubuntu-node-02] => (item=sensible-utils) 
+skipping: [ubuntu-node-02] => (item=sg3-utils) 
+skipping: [ubuntu-node-02] => (item=sg3-utils-udev) 
+skipping: [ubuntu-node-02] => (item=sgml-base) 
+skipping: [ubuntu-node-02] => (item=shared-mime-info) 
+skipping: [ubuntu-node-02] => (item=shim-signed) 
+skipping: [ubuntu-node-02] => (item=snapd) 
+skipping: [ubuntu-node-02] => (item=software-properties-common) 
+skipping: [ubuntu-node-02] => (item=sosreport) 
+skipping: [ubuntu-node-02] => (item=squashfs-tools) 
+skipping: [ubuntu-node-02] => (item=ssh-import-id) 
+skipping: [ubuntu-node-02] => (item=strace) 
+skipping: [ubuntu-node-02] => (item=sudo) 
+skipping: [ubuntu-node-02] => (item=sysstat) 
+skipping: [ubuntu-node-02] => (item=systemd) 
+skipping: [ubuntu-node-02] => (item=systemd-dev) 
+skipping: [ubuntu-node-02] => (item=systemd-hwe-hwdb) 
+skipping: [ubuntu-node-02] => (item=systemd-resolved) 
+skipping: [ubuntu-node-02] => (item=systemd-sysv) 
+skipping: [ubuntu-node-02] => (item=systemd-timesyncd) 
+skipping: [ubuntu-node-02] => (item=sysvinit-utils) 
+skipping: [ubuntu-node-02] => (item=tar) 
+skipping: [ubuntu-node-02] => (item=tcl) 
+skipping: [ubuntu-node-02] => (item=tcl8.6) 
+skipping: [ubuntu-node-02] => (item=tcpdump) 
+skipping: [ubuntu-node-02] => (item=telnet) 
+skipping: [ubuntu-node-02] => (item=thin-provisioning-tools) 
+skipping: [ubuntu-node-02] => (item=time) 
+skipping: [ubuntu-node-02] => (item=tmux) 
+skipping: [ubuntu-node-02] => (item=tnftp) 
+skipping: [ubuntu-node-02] => (item=tpm-udev) 
+skipping: [ubuntu-node-02] => (item=trace-cmd) 
+skipping: [ubuntu-node-02] => (item=tzdata) 
+skipping: [ubuntu-node-02] => (item=ubuntu-kernel-accessories) 
+skipping: [ubuntu-node-02] => (item=ubuntu-keyring) 
+skipping: [ubuntu-node-02] => (item=ubuntu-minimal) 
+skipping: [ubuntu-node-02] => (item=ubuntu-pro-client) 
+skipping: [ubuntu-node-02] => (item=ubuntu-pro-client-l10n) 
+skipping: [ubuntu-node-02] => (item=ubuntu-release-upgrader-core) 
+skipping: [ubuntu-node-02] => (item=ubuntu-server) 
+skipping: [ubuntu-node-02] => (item=ubuntu-standard) 
+skipping: [ubuntu-node-02] => (item=ucf) 
+skipping: [ubuntu-node-02] => (item=udev) 
+skipping: [ubuntu-node-02] => (item=udisks2) 
+skipping: [ubuntu-node-02] => (item=ufw) 
+skipping: [ubuntu-node-02] => (item=unattended-upgrades) 
+skipping: [ubuntu-node-02] => (item=update-manager-core) 
+skipping: [ubuntu-node-02] => (item=update-notifier-common) 
+skipping: [ubuntu-node-02] => (item=usb-modeswitch) 
+skipping: [ubuntu-node-02] => (item=usb-modeswitch-data) 
+skipping: [ubuntu-node-02] => (item=usb.ids) 
+skipping: [ubuntu-node-02] => (item=usbutils) 
+skipping: [ubuntu-node-02] => (item=util-linux) 
+skipping: [ubuntu-node-02] => (item=uuid-runtime) 
+skipping: [ubuntu-node-02] => (item=vim) 
+skipping: [ubuntu-node-02] => (item=vim-common) 
+skipping: [ubuntu-node-02] => (item=vim-runtime) 
+skipping: [ubuntu-node-02] => (item=vim-tiny) 
+skipping: [ubuntu-node-02] => (item=wget) 
+skipping: [ubuntu-node-02] => (item=whiptail) 
+skipping: [ubuntu-node-02] => (item=xauth) 
+skipping: [ubuntu-node-02] => (item=xdg-user-dirs) 
+skipping: [ubuntu-node-02] => (item=xfsprogs) 
+skipping: [ubuntu-node-02] => (item=xkb-data) 
+skipping: [ubuntu-node-02] => (item=xml-core) 
+skipping: [ubuntu-node-02] => (item=xxd) 
+skipping: [ubuntu-node-02] => (item=xz-utils) 
+skipping: [ubuntu-node-02] => (item=zerofree) 
+skipping: [ubuntu-node-02] => (item=zlib1g) 
+skipping: [ubuntu-node-02] => (item=zstd) 
+skipping: [ubuntu-node-02]
+
+TASK [Ensure report directory exists on the controller] ************************
+Wednesday 16 December 2026  16:26:50 +0530 (0:00:02.429)       0:00:38.432 **** 
+ok: [ubuntu-node-02 -> localhost]
+
+TASK [Write patch report on the controller] ************************************
+Wednesday 16 December 2026  16:26:50 +0530 (0:00:00.249)       0:00:38.682 **** 
+ok: [ubuntu-node-02 -> localhost]
+
+PLAY RECAP *********************************************************************
+ubuntu-node-01             : ok=29   changed=1    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+ubuntu-node-02             : ok=26   changed=0    unreachable=0    failed=0    skipped=12   rescued=0    ignored=0   
+
+
+PLAYBOOK RECAP *****************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 39 seconds
+
+
+TASKS RECAP ********************************************************************
+Wednesday 16 December 2026  16:26:51 +0530 (0:00:00.458)       0:00:39.141 **** 
+=============================================================================== 
+Apply security-only upgrades (default) ---------------------------------- 8.92s
+Refresh apt cache so package metadata is current ------------------------ 4.58s
+Simulate available upgrades and classify their pocket ------------------- 3.62s
+Read remaining pending security updates from the -security pocket ------- 3.24s
+Gather package facts before patching ------------------------------------ 2.73s
+Record packages that changed during this run (old to new version) ------- 2.51s
+Gather package facts after patching ------------------------------------- 2.49s
+Record packages that changed during this run (old to new version) ------- 2.43s
+Gathering Facts --------------------------------------------------------- 1.09s
+Write patch report on the controller ------------------------------------ 1.02s
+Gathering Facts --------------------------------------------------------- 0.95s
+Check whether /var/run/reboot-required exists --------------------------- 0.73s
+Read /etc/os-release ---------------------------------------------------- 0.70s
+Check for processes holding apt or dpkg locks --------------------------- 0.66s
+Build structured list of planned upgrades ------------------------------- 0.62s
+Ensure report directory exists on the controller ------------------------ 0.60s
+Check whether a reboot is still pending after this run ------------------ 0.55s
+Build human-readable plan for packages in scope ------------------------- 0.28s
+Save post-patch package versions ---------------------------------------- 0.16s
+Save pre-patch package versions ----------------------------------------- 0.16s

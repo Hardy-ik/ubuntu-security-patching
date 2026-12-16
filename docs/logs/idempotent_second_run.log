@@ -1,0 +1,549 @@
+/home/ubuntu/.venvs/patching/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The 'ansible.posix.profile_tasks' callback plugin implements the following deprecated method(s): playbook_on_stats. This feature will be removed from the callback plugin API in ansible-core version 2.23. Implement the `v2_*` equivalent callback method(s) instead.
+
+PLAY [Safely apply Ubuntu 24.04 security patches and urgent hotfixes] **********
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 16 December 2026  16:29:04 +0530 (0:00:00.031)       0:00:00.031 **** 
+ok: [ubuntu-node-01]
+
+TASK [Read /etc/os-release] ****************************************************
+Wednesday 16 December 2026  16:29:05 +0530 (0:00:01.034)       0:00:01.065 **** 
+ok: [ubuntu-node-01]
+
+TASK [Parse /etc/os-release key-value pairs] ***********************************
+Wednesday 16 December 2026  16:29:06 +0530 (0:00:00.392)       0:00:01.458 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if host is not the expected Ubuntu release (noble)] *****************
+Wednesday 16 December 2026  16:29:06 +0530 (0:00:00.028)       0:00:01.486 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "OS check passed: Ubuntu 24.04.5 LTS (VERSION_CODENAME=noble)."
+}
+
+TASK [Calculate free space on the root filesystem] *****************************
+Wednesday 16 December 2026  16:29:06 +0530 (0:00:00.020)       0:00:01.507 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if root filesystem has less free space than the configured minimum] ***
+Wednesday 16 December 2026  16:29:06 +0530 (0:00:00.023)       0:00:01.531 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "Disk check passed: 6415 MB free on / (minimum 2048 MB)."
+}
+
+TASK [Check for processes holding apt or dpkg locks] ***************************
+Wednesday 16 December 2026  16:29:06 +0530 (0:00:00.021)       0:00:01.553 **** 
+ok: [ubuntu-node-01]
+
+TASK [Stop if apt or dpkg is locked by another process] ************************
+Wednesday 16 December 2026  16:29:06 +0530 (0:00:00.355)       0:00:01.908 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "Apt/dpkg lock check passed: no locks are held."
+}
+
+TASK [Refresh apt cache so package metadata is current] ************************
+Wednesday 16 December 2026  16:29:06 +0530 (0:00:00.018)       0:00:01.926 **** 
+ok: [ubuntu-node-01]
+
+TASK [Gather package facts before patching] ************************************
+Wednesday 16 December 2026  16:29:08 +0530 (0:00:01.769)       0:00:03.696 **** 
+ok: [ubuntu-node-01]
+
+TASK [Save pre-patch package versions] *****************************************
+Wednesday 16 December 2026  16:29:09 +0530 (0:00:01.322)       0:00:05.018 **** 
+ok: [ubuntu-node-01]
+
+TASK [Snapshot pre-patch package versions for change detection] ****************
+Wednesday 16 December 2026  16:29:09 +0530 (0:00:00.075)       0:00:05.094 **** 
+ok: [ubuntu-node-01]
+
+TASK [Simulate available upgrades and classify their pocket] *******************
+Wednesday 16 December 2026  16:29:10 +0530 (0:00:00.263)       0:00:05.358 **** 
+ok: [ubuntu-node-01]
+
+TASK [Build structured list of planned upgrades] *******************************
+Wednesday 16 December 2026  16:29:11 +0530 (0:00:01.554)       0:00:06.912 **** 
+ok: [ubuntu-node-01] => (item=libnss-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-dev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-timesyncd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-resolved|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libsystemd-shared|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libsystemd0|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd-sysv|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libpam-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=udev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=libudev1|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-01] => (item=gpg-wks-client|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=dirmngr|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpgsm|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gnupg-utils|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpg-agent|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpgconf|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gnupg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=keyboxd|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=gpgv|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-01] => (item=libglib2.0-data|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=libglib2.0-bin|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=gir1.2-glib-2.0|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=libglib2.0-0t64|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-01] => (item=ubuntu-pro-client-l10n|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-01] => (item=ubuntu-pro-client|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-01] => (item=nftables|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-01] => (item=libnftables1|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-01] => (item=python3-distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-01] => (item=gnupg-l10n|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-01] => (item=landscape-common|24.02-0ubuntu5.7|26.02.2-0ubuntu1~24.04.1|updates)
+ok: [ubuntu-node-01] => (item=snapd|2.77.1+ubuntu24.04|2.78+ubuntu24.04|updates)
+ok: [ubuntu-node-01] => (item=tmux|3.4-1ubuntu0.1|3.4-1ubuntu0.3|updates)
+
+TASK [Select pending security updates from the -security pocket] ***************
+Wednesday 16 December 2026  16:29:11 +0530 (0:00:00.242)       0:00:07.155 **** 
+ok: [ubuntu-node-01]
+
+TASK [Build human-readable plan for packages in scope] *************************
+Wednesday 16 December 2026  16:29:12 +0530 (0:00:00.036)       0:00:07.191 **** 
+skipping: [ubuntu-node-01] => (item={'name': 'libnss-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libnss-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-dev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-dev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-timesyncd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-timesyncd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-resolved', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-resolved=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libsystemd-shared', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd-shared=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libsystemd0', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd0=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd-sysv', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-sysv=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libpam-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libpam-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'udev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'udev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libudev1', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libudev1=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpg-wks-client', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-wks-client=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'dirmngr', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'dirmngr=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpgsm', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgsm=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gnupg-utils', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-utils=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpg-agent', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-agent=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpgconf', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgconf=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gnupg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'keyboxd', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'keyboxd=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gpgv', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgv=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'distro-info=1.7ubuntu0.1'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libglib2.0-data', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-data=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libglib2.0-bin', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-bin=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gir1.2-glib-2.0', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'gir1.2-glib-2.0=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libglib2.0-0t64', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-0t64=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'ubuntu-pro-client-l10n', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client-l10n=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'ubuntu-pro-client', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'nftables', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'nftables=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'libnftables1', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'libnftables1=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'python3-distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'python3-distro-info=1.7ubuntu0.1'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'gnupg-l10n', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-l10n=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'landscape-common', 'old_version': '24.02-0ubuntu5.7', 'new_version': '26.02.2-0ubuntu1~24.04.1', 'pocket': 'updates', 'spec': 'landscape-common=26.02.2-0ubuntu1~24.04.1'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'snapd', 'old_version': '2.77.1+ubuntu24.04', 'new_version': '2.78+ubuntu24.04', 'pocket': 'updates', 'spec': 'snapd=2.78+ubuntu24.04'}) 
+skipping: [ubuntu-node-01] => (item={'name': 'tmux', 'old_version': '3.4-1ubuntu0.1', 'new_version': '3.4-1ubuntu0.3', 'pocket': 'updates', 'spec': 'tmux=3.4-1ubuntu0.3'}) 
+skipping: [ubuntu-node-01]
+
+TASK [Show upgrade mode and planned changes for this run] **********************
+Wednesday 16 December 2026  16:29:12 +0530 (0:00:00.110)       0:00:07.302 **** 
+ok: [ubuntu-node-01] => {
+    "msg": [
+        "Run type: REAL RUN",
+        "Upgrade scope: security only (-security pocket)",
+        "Pending security updates: 0",
+        "Pending updates in all pockets: 35",
+        "Packages in scope for this run: []",
+        "Requested hotfixes: []"
+    ]
+}
+
+TASK [Apply security-only upgrades (default)] **********************************
+Wednesday 16 December 2026  16:29:12 +0530 (0:00:00.030)       0:00:07.333 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Apply full system upgrade across all configured pockets] *****************
+Wednesday 16 December 2026  16:29:12 +0530 (0:00:00.021)       0:00:07.354 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Apply urgent hotfix packages] ********************************************
+Wednesday 16 December 2026  16:29:12 +0530 (0:00:00.018)       0:00:07.373 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Gather package facts after patching] *************************************
+Wednesday 16 December 2026  16:29:12 +0530 (0:00:00.020)       0:00:07.394 **** 
+ok: [ubuntu-node-01]
+
+TASK [Save post-patch package versions] ****************************************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:01.153)       0:00:08.547 **** 
+ok: [ubuntu-node-01]
+
+TASK [Verify urgent hotfix minimum versions are satisfied] *********************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.074)       0:00:08.622 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Check whether /var/run/reboot-required exists] ***************************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.017)       0:00:08.640 **** 
+ok: [ubuntu-node-01]
+
+TASK [Report pending reboot when reboot_if_required is false] ******************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.359)       0:00:08.999 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Reboot host when required and explicitly permitted] **********************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.036)       0:00:09.036 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Wait for SSH to return after the reboot] *********************************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.020)       0:00:09.056 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Check the host is back and responsive after the reboot] ******************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.025)       0:00:09.081 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Show host status after reboot] *******************************************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.024)       0:00:09.106 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Check whether a reboot is still pending after this run] ******************
+Wednesday 16 December 2026  16:29:13 +0530 (0:00:00.023)       0:00:09.130 **** 
+ok: [ubuntu-node-01]
+
+TASK [Record patch and reboot status for the report] ***************************
+Wednesday 16 December 2026  16:29:14 +0530 (0:00:00.247)       0:00:09.378 **** 
+ok: [ubuntu-node-01]
+
+TASK [Read remaining pending security updates from the -security pocket] *******
+Wednesday 16 December 2026  16:29:14 +0530 (0:00:00.028)       0:00:09.406 **** 
+ok: [ubuntu-node-01]
+
+TASK [Fail if security updates are still pending (real runs)] ******************
+Wednesday 16 December 2026  16:29:15 +0530 (0:00:01.559)       0:00:10.966 **** 
+ok: [ubuntu-node-01] => {
+    "changed": false,
+    "msg": "Verification passed: no security updates remain pending."
+}
+
+TASK [Report pending security updates seen in check mode] **********************
+Wednesday 16 December 2026  16:29:15 +0530 (0:00:00.028)       0:00:10.994 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Collect packages that changed during this run] ***************************
+Wednesday 16 December 2026  16:29:15 +0530 (0:00:00.018)       0:00:11.013 **** 
+included: /home/ubuntu/patching-project/tasks/collect_changes.yml for ubuntu-node-01
+
+TASK [Initialise the list of changed packages] *********************************
+Wednesday 16 December 2026  16:29:15 +0530 (0:00:00.031)       0:00:11.045 **** 
+ok: [ubuntu-node-01]
+
+TASK [Compare installed packages with the pre-patch snapshot] ******************
+Wednesday 16 December 2026  16:29:15 +0530 (0:00:00.022)       0:00:11.067 **** 
+ok: [ubuntu-node-01]
+
+TASK [Record packages that changed during this run (old to new version)] *******
+Wednesday 16 December 2026  16:29:16 +0530 (0:00:00.264)       0:00:11.331 **** 
+skipping: [ubuntu-node-01]
+
+TASK [Ensure report directory exists on the controller] ************************
+Wednesday 16 December 2026  16:29:16 +0530 (0:00:00.018)       0:00:11.350 **** 
+ok: [ubuntu-node-01 -> localhost]
+
+TASK [Write patch report on the controller] ************************************
+Wednesday 16 December 2026  16:29:16 +0530 (0:00:00.360)       0:00:11.710 **** 
+ok: [ubuntu-node-01 -> localhost]
+
+TASK [Remove temporary pre-patch snapshot on target] ***************************
+Wednesday 16 December 2026  16:29:17 +0530 (0:00:00.573)       0:00:12.283 **** 
+ok: [ubuntu-node-01]
+
+PLAY [Safely apply Ubuntu 24.04 security patches and urgent hotfixes] **********
+
+TASK [Gathering Facts] *********************************************************
+Wednesday 16 December 2026  16:29:17 +0530 (0:00:00.251)       0:00:12.534 **** 
+ok: [ubuntu-node-02]
+
+TASK [Read /etc/os-release] ****************************************************
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.824)       0:00:13.358 **** 
+ok: [ubuntu-node-02]
+
+TASK [Parse /etc/os-release key-value pairs] ***********************************
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.301)       0:00:13.660 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if host is not the expected Ubuntu release (noble)] *****************
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.028)       0:00:13.688 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "OS check passed: Ubuntu 24.04.5 LTS (VERSION_CODENAME=noble)."
+}
+
+TASK [Calculate free space on the root filesystem] *****************************
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.022)       0:00:13.711 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if root filesystem has less free space than the configured minimum] ***
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.026)       0:00:13.738 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Disk check passed: 6652 MB free on / (minimum 2048 MB)."
+}
+
+TASK [Check for processes holding apt or dpkg locks] ***************************
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.022)       0:00:13.760 **** 
+ok: [ubuntu-node-02]
+
+TASK [Stop if apt or dpkg is locked by another process] ************************
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.316)       0:00:14.076 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Apt/dpkg lock check passed: no locks are held."
+}
+
+TASK [Refresh apt cache so package metadata is current] ************************
+Wednesday 16 December 2026  16:29:18 +0530 (0:00:00.021)       0:00:14.098 **** 
+ok: [ubuntu-node-02]
+
+TASK [Gather package facts before patching] ************************************
+Wednesday 16 December 2026  16:29:20 +0530 (0:00:01.722)       0:00:15.821 **** 
+ok: [ubuntu-node-02]
+
+TASK [Save pre-patch package versions] *****************************************
+Wednesday 16 December 2026  16:29:21 +0530 (0:00:01.197)       0:00:17.018 **** 
+ok: [ubuntu-node-02]
+
+TASK [Snapshot pre-patch package versions for change detection] ****************
+Wednesday 16 December 2026  16:29:21 +0530 (0:00:00.076)       0:00:17.094 **** 
+ok: [ubuntu-node-02]
+
+TASK [Simulate available upgrades and classify their pocket] *******************
+Wednesday 16 December 2026  16:29:22 +0530 (0:00:00.320)       0:00:17.415 **** 
+ok: [ubuntu-node-02]
+
+TASK [Build structured list of planned upgrades] *******************************
+Wednesday 16 December 2026  16:29:23 +0530 (0:00:01.613)       0:00:19.028 **** 
+ok: [ubuntu-node-02] => (item=libnss-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-dev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-timesyncd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-resolved|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libsystemd-shared|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libsystemd0|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd-sysv|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libpam-systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=systemd|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=udev|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=libudev1|255.4-1ubuntu8.18|255.4-1ubuntu8.19|updates)
+ok: [ubuntu-node-02] => (item=gpg-wks-client|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=dirmngr|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgsm|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gnupg-utils|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpg-agent|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgconf|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gnupg|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=keyboxd|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=gpgv|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-data|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-bin|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=gir1.2-glib-2.0|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=libglib2.0-0t64|2.80.0-6ubuntu3.9|2.80.0-6ubuntu3.10|updates)
+ok: [ubuntu-node-02] => (item=ubuntu-pro-client-l10n|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-02] => (item=ubuntu-pro-client|37.2ubuntu~24.04.1|38ubuntu0~24.04|updates)
+ok: [ubuntu-node-02] => (item=nftables|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-02] => (item=libnftables1|1.0.9-1ubuntu0.1|1.0.9-1ubuntu0.2|updates)
+ok: [ubuntu-node-02] => (item=python3-distro-info|1.7build1|1.7ubuntu0.1|updates)
+ok: [ubuntu-node-02] => (item=gnupg-l10n|2.4.4-2ubuntu17.6|2.4.4-2ubuntu17.7|updates)
+ok: [ubuntu-node-02] => (item=landscape-common|24.02-0ubuntu5.7|26.02.2-0ubuntu1~24.04.1|updates)
+ok: [ubuntu-node-02] => (item=snapd|2.77.1+ubuntu24.04|2.78+ubuntu24.04|updates)
+ok: [ubuntu-node-02] => (item=tmux|3.4-1ubuntu0.1|3.4-1ubuntu0.3|updates)
+
+TASK [Select pending security updates from the -security pocket] ***************
+Wednesday 16 December 2026  16:29:24 +0530 (0:00:00.266)       0:00:19.295 **** 
+ok: [ubuntu-node-02]
+
+TASK [Build human-readable plan for packages in scope] *************************
+Wednesday 16 December 2026  16:29:24 +0530 (0:00:00.053)       0:00:19.349 **** 
+skipping: [ubuntu-node-02] => (item={'name': 'libnss-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libnss-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-dev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-dev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-timesyncd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-timesyncd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-resolved', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-resolved=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libsystemd-shared', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd-shared=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libsystemd0', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libsystemd0=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd-sysv', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd-sysv=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libpam-systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libpam-systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'systemd', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'systemd=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'udev', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'udev=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libudev1', 'old_version': '255.4-1ubuntu8.18', 'new_version': '255.4-1ubuntu8.19', 'pocket': 'updates', 'spec': 'libudev1=255.4-1ubuntu8.19'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpg-wks-client', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-wks-client=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'dirmngr', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'dirmngr=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpgsm', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgsm=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gnupg-utils', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-utils=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpg-agent', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg-agent=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpgconf', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgconf=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gnupg', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'keyboxd', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'keyboxd=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gpgv', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gpgv=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'distro-info=1.7ubuntu0.1'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libglib2.0-data', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-data=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libglib2.0-bin', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-bin=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gir1.2-glib-2.0', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'gir1.2-glib-2.0=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libglib2.0-0t64', 'old_version': '2.80.0-6ubuntu3.9', 'new_version': '2.80.0-6ubuntu3.10', 'pocket': 'updates', 'spec': 'libglib2.0-0t64=2.80.0-6ubuntu3.10'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'ubuntu-pro-client-l10n', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client-l10n=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'ubuntu-pro-client', 'old_version': '37.2ubuntu~24.04.1', 'new_version': '38ubuntu0~24.04', 'pocket': 'updates', 'spec': 'ubuntu-pro-client=38ubuntu0~24.04'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'nftables', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'nftables=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'libnftables1', 'old_version': '1.0.9-1ubuntu0.1', 'new_version': '1.0.9-1ubuntu0.2', 'pocket': 'updates', 'spec': 'libnftables1=1.0.9-1ubuntu0.2'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'python3-distro-info', 'old_version': '1.7build1', 'new_version': '1.7ubuntu0.1', 'pocket': 'updates', 'spec': 'python3-distro-info=1.7ubuntu0.1'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'gnupg-l10n', 'old_version': '2.4.4-2ubuntu17.6', 'new_version': '2.4.4-2ubuntu17.7', 'pocket': 'updates', 'spec': 'gnupg-l10n=2.4.4-2ubuntu17.7'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'landscape-common', 'old_version': '24.02-0ubuntu5.7', 'new_version': '26.02.2-0ubuntu1~24.04.1', 'pocket': 'updates', 'spec': 'landscape-common=26.02.2-0ubuntu1~24.04.1'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'snapd', 'old_version': '2.77.1+ubuntu24.04', 'new_version': '2.78+ubuntu24.04', 'pocket': 'updates', 'spec': 'snapd=2.78+ubuntu24.04'}) 
+skipping: [ubuntu-node-02] => (item={'name': 'tmux', 'old_version': '3.4-1ubuntu0.1', 'new_version': '3.4-1ubuntu0.3', 'pocket': 'updates', 'spec': 'tmux=3.4-1ubuntu0.3'}) 
+skipping: [ubuntu-node-02]
+
+TASK [Show upgrade mode and planned changes for this run] **********************
+Wednesday 16 December 2026  16:29:24 +0530 (0:00:00.113)       0:00:19.462 **** 
+ok: [ubuntu-node-02] => {
+    "msg": [
+        "Run type: REAL RUN",
+        "Upgrade scope: security only (-security pocket)",
+        "Pending security updates: 0",
+        "Pending updates in all pockets: 35",
+        "Packages in scope for this run: []",
+        "Requested hotfixes: []"
+    ]
+}
+
+TASK [Apply security-only upgrades (default)] **********************************
+Wednesday 16 December 2026  16:29:24 +0530 (0:00:00.032)       0:00:19.494 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Apply full system upgrade across all configured pockets] *****************
+Wednesday 16 December 2026  16:29:24 +0530 (0:00:00.021)       0:00:19.516 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Apply urgent hotfix packages] ********************************************
+Wednesday 16 December 2026  16:29:24 +0530 (0:00:00.019)       0:00:19.535 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Gather package facts after patching] *************************************
+Wednesday 16 December 2026  16:29:24 +0530 (0:00:00.021)       0:00:19.557 **** 
+ok: [ubuntu-node-02]
+
+TASK [Save post-patch package versions] ****************************************
+Wednesday 16 December 2026  16:29:25 +0530 (0:00:01.216)       0:00:20.773 **** 
+ok: [ubuntu-node-02]
+
+TASK [Verify urgent hotfix minimum versions are satisfied] *********************
+Wednesday 16 December 2026  16:29:25 +0530 (0:00:00.080)       0:00:20.853 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Check whether /var/run/reboot-required exists] ***************************
+Wednesday 16 December 2026  16:29:25 +0530 (0:00:00.018)       0:00:20.872 **** 
+ok: [ubuntu-node-02]
+
+TASK [Report pending reboot when reboot_if_required is false] ******************
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.301)       0:00:21.174 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Reboot host when required and explicitly permitted] **********************
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.019)       0:00:21.193 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Wait for SSH to return after the reboot] *********************************
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.018)       0:00:21.212 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Check the host is back and responsive after the reboot] ******************
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.024)       0:00:21.237 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Show host status after reboot] *******************************************
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.024)       0:00:21.262 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Check whether a reboot is still pending after this run] ******************
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.025)       0:00:21.287 **** 
+ok: [ubuntu-node-02]
+
+TASK [Record patch and reboot status for the report] ***************************
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.310)       0:00:21.597 **** 
+ok: [ubuntu-node-02]
+
+TASK [Read remaining pending security updates from the -security pocket] *******
+Wednesday 16 December 2026  16:29:26 +0530 (0:00:00.030)       0:00:21.627 **** 
+ok: [ubuntu-node-02]
+
+TASK [Fail if security updates are still pending (real runs)] ******************
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:01.632)       0:00:23.260 **** 
+ok: [ubuntu-node-02] => {
+    "changed": false,
+    "msg": "Verification passed: no security updates remain pending."
+}
+
+TASK [Report pending security updates seen in check mode] **********************
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:00.030)       0:00:23.290 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Collect packages that changed during this run] ***************************
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:00.020)       0:00:23.311 **** 
+included: /home/ubuntu/patching-project/tasks/collect_changes.yml for ubuntu-node-02
+
+TASK [Initialise the list of changed packages] *********************************
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:00.032)       0:00:23.343 **** 
+ok: [ubuntu-node-02]
+
+TASK [Compare installed packages with the pre-patch snapshot] ******************
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:00.024)       0:00:23.368 **** 
+ok: [ubuntu-node-02]
+
+TASK [Record packages that changed during this run (old to new version)] *******
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:00.326)       0:00:23.695 **** 
+skipping: [ubuntu-node-02]
+
+TASK [Ensure report directory exists on the controller] ************************
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:00.020)       0:00:23.716 **** 
+ok: [ubuntu-node-02 -> localhost]
+
+TASK [Write patch report on the controller] ************************************
+Wednesday 16 December 2026  16:29:28 +0530 (0:00:00.274)       0:00:23.990 **** 
+ok: [ubuntu-node-02 -> localhost]
+
+TASK [Remove temporary pre-patch snapshot on target] ***************************
+Wednesday 16 December 2026  16:29:29 +0530 (0:00:00.478)       0:00:24.468 **** 
+ok: [ubuntu-node-02]
+
+PLAY RECAP *********************************************************************
+ubuntu-node-01             : ok=29   changed=0    unreachable=0    failed=0    skipped=12   rescued=0    ignored=0   
+ubuntu-node-02             : ok=29   changed=0    unreachable=0    failed=0    skipped=12   rescued=0    ignored=0   
+
+
+PLAYBOOK RECAP *****************************************************************
+Playbook run took 0 days, 0 hours, 0 minutes, 24 seconds
+
+
+TASKS RECAP ********************************************************************
+Wednesday 16 December 2026  16:29:29 +0530 (0:00:00.305)       0:00:24.774 **** 
+=============================================================================== 
+Refresh apt cache so package metadata is current ------------------------ 3.49s
+Read remaining pending security updates from the -security pocket ------- 3.19s
+Simulate available upgrades and classify their pocket ------------------- 3.17s
+Gather package facts before patching ------------------------------------ 2.52s
+Gather package facts after patching ------------------------------------- 2.37s
+Write patch report on the controller ------------------------------------ 1.05s
+Gathering Facts --------------------------------------------------------- 1.03s
+Gathering Facts --------------------------------------------------------- 0.82s
+Read /etc/os-release ---------------------------------------------------- 0.69s
+Check for processes holding apt or dpkg locks --------------------------- 0.67s
+Check whether /var/run/reboot-required exists --------------------------- 0.66s
+Ensure report directory exists on the controller ------------------------ 0.63s
+Snapshot pre-patch package versions for change detection ---------------- 0.58s
+Check whether a reboot is still pending after this run ------------------ 0.56s
+Remove temporary pre-patch snapshot on target --------------------------- 0.56s
+Build structured list of planned upgrades ------------------------------- 0.51s
+Compare installed packages with the pre-patch snapshot ------------------ 0.33s
+Compare installed packages with the pre-patch snapshot ------------------ 0.26s
+Build human-readable plan for packages in scope ------------------------- 0.22s
+Save post-patch package versions ---------------------------------------- 0.15s
